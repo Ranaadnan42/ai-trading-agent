@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-11-29 23:07:02.513835+00:00",
+ "computed_at": "2026-11-30 00:07:02.400767+00:00",
  "bars_tested": 5999,
- "from": "2025-11-23 23:00:00+00:00",
+ "from": "2025-11-24 00:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 152,
@@ -13,14 +13,14 @@
    "max_loss_streak": 10,
    "t_stat": 0.34,
    "last_90d": {
-    "trades": 39,
-    "win_rate": 41.0,
-    "profit_factor": 1.33,
-    "avg_r": 0.197,
-    "total_r": 7.7,
+    "trades": 38,
+    "win_rate": 39.5,
+    "profit_factor": 1.24,
+    "avg_r": 0.15,
+    "total_r": 5.7,
     "max_dd_r": 5.1,
     "max_loss_streak": 4,
-    "t_stat": 0.83
+    "t_stat": 0.63
    },
    "live": {
     "trades": 0
@@ -113,14 +113,14 @@
    "max_loss_streak": 16,
    "t_stat": 0.12,
    "last_90d": {
-    "trades": 41,
-    "win_rate": 29.3,
-    "profit_factor": 0.8,
-    "avg_r": -0.141,
-    "total_r": -5.8,
+    "trades": 38,
+    "win_rate": 31.6,
+    "profit_factor": 0.9,
+    "avg_r": -0.072,
+    "total_r": -2.8,
     "max_dd_r": 11.5,
     "max_loss_streak": 5,
-    "t_stat": -0.66
+    "t_stat": -0.32
    },
    "live": {
     "trades": 0
@@ -204,23 +204,23 @@
    "status": "WEAK"
   },
   "macd_trend": {
-   "trades": 65,
-   "win_rate": 38.5,
-   "profit_factor": 1.23,
-   "avg_r": 0.141,
-   "total_r": 9.2,
+   "trades": 66,
+   "win_rate": 37.9,
+   "profit_factor": 1.2,
+   "avg_r": 0.123,
+   "total_r": 8.1,
    "max_dd_r": 5.1,
    "max_loss_streak": 5,
-   "t_stat": 0.77,
+   "t_stat": 0.68,
    "last_90d": {
-    "trades": 14,
-    "win_rate": 42.9,
-    "profit_factor": 1.47,
-    "avg_r": 0.272,
-    "total_r": 3.8,
+    "trades": 15,
+    "win_rate": 40.0,
+    "profit_factor": 1.31,
+    "avg_r": 0.186,
+    "total_r": 2.8,
     "max_dd_r": 3.1,
     "max_loss_streak": 3,
-    "t_stat": 0.66
+    "t_stat": 0.47
    },
    "live": {
     "trades": 0
@@ -279,5 +279,14 @@
    "status": "LOSING"
   }
  },
- "firing": []
+ "firing": [
+  {
+   "strategy": "turtle_breakout",
+   "side": "BUY",
+   "bars_ago": 0,
+   "sl": 3650.93,
+   "rr": 2.0,
+   "status": "PROVEN"
+  }
+ ]
 }
