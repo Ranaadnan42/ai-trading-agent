@@ -1,6 +1,6 @@
 {
- "computed_at": "2026-11-30 21:07:02.321341+00:00",
- "bars_tested": 5999,
+ "computed_at": "2026-11-30 22:07:01.792522+00:00",
+ "bars_tested": 6000,
  "from": "2025-11-24 21:00:00+00:00",
  "strategies": {
   "ema_pullback": {
