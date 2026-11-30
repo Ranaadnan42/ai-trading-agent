@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-11-30 11:07:02.202974+00:00",
+ "computed_at": "2026-11-30 12:07:02.281693+00:00",
  "bars_tested": 5999,
- "from": "2025-11-24 11:00:00+00:00",
+ "from": "2025-11-24 12:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 151,
@@ -283,16 +283,16 @@
   {
    "strategy": "ema_pullback",
    "side": "SELL",
-   "bars_ago": 1,
+   "bars_ago": 2,
    "sl": 3686.93,
    "rr": 2.0,
    "status": "WEAK"
   },
   {
-   "strategy": "pdh_pdl_sweep",
-   "side": "BUY",
-   "bars_ago": 2,
-   "sl": 3636.5,
+   "strategy": "ema_pullback",
+   "side": "SELL",
+   "bars_ago": 0,
+   "sl": 3676.12,
    "rr": 2.0,
    "status": "WEAK"
   }
