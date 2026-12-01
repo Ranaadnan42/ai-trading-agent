@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-12-01 10:07:02.035019+00:00",
+ "computed_at": "2026-12-01 11:07:03.088900+00:00",
  "bars_tested": 5999,
- "from": "2025-11-25 10:00:00+00:00",
+ "from": "2025-11-25 11:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 151,
@@ -283,7 +283,7 @@
   {
    "strategy": "asian_sweep",
    "side": "SELL",
-   "bars_ago": 0,
+   "bars_ago": 1,
    "sl": 3668.44,
    "rr": 2.0,
    "status": "LOSING"
