@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-12-01 19:13:09.289126+00:00",
+ "computed_at": "2026-12-01 21:07:02.021550+00:00",
  "bars_tested": 5999,
- "from": "2025-11-25 19:00:00+00:00",
+ "from": "2025-11-25 21:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 150,
@@ -104,14 +104,14 @@
    "status": "LOSING"
   },
   "pdh_pdl_sweep": {
-   "trades": 131,
-   "win_rate": 34.4,
-   "profit_factor": 1.02,
-   "avg_r": 0.015,
-   "total_r": 1.9,
+   "trades": 130,
+   "win_rate": 34.6,
+   "profit_factor": 1.03,
+   "avg_r": 0.023,
+   "total_r": 3.0,
    "max_dd_r": 18.0,
    "max_loss_streak": 16,
-   "t_stat": 0.12,
+   "t_stat": 0.18,
    "last_90d": {
     "trades": 38,
     "win_rate": 31.6,
@@ -180,13 +180,13 @@
   },
   "bb_reversion": {
    "trades": 129,
-   "win_rate": 43.4,
-   "profit_factor": 1.11,
-   "avg_r": 0.063,
-   "total_r": 8.1,
+   "win_rate": 44.2,
+   "profit_factor": 1.14,
+   "avg_r": 0.082,
+   "total_r": 10.6,
    "max_dd_r": 7.4,
    "max_loss_streak": 6,
-   "t_stat": 0.58,
+   "t_stat": 0.75,
    "last_90d": {
     "trades": 33,
     "win_rate": 45.5,
@@ -279,14 +279,5 @@
    "status": "LOSING"
   }
  },
- "firing": [
-  {
-   "strategy": "pdh_pdl_sweep",
-   "side": "BUY",
-   "bars_ago": 2,
-   "sl": 3586.27,
-   "rr": 2.0,
-   "status": "WEAK"
-  }
- ]
+ "firing": []
 }
