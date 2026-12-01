@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-12-01 17:07:02.280839+00:00",
+ "computed_at": "2026-12-01 18:07:02.727138+00:00",
  "bars_tested": 5999,
- "from": "2025-11-25 17:00:00+00:00",
+ "from": "2025-11-25 18:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 150,
@@ -104,14 +104,14 @@
    "status": "LOSING"
   },
   "pdh_pdl_sweep": {
-   "trades": 130,
-   "win_rate": 33.8,
-   "profit_factor": 1.0,
-   "avg_r": -0.0,
-   "total_r": -0.0,
+   "trades": 131,
+   "win_rate": 34.4,
+   "profit_factor": 1.02,
+   "avg_r": 0.015,
+   "total_r": 1.9,
    "max_dd_r": 18.0,
    "max_loss_streak": 16,
-   "t_stat": -0.0,
+   "t_stat": 0.12,
    "last_90d": {
     "trades": 38,
     "win_rate": 31.6,
@@ -129,14 +129,14 @@
    "status": "WEAK"
   },
   "connors_rsi2": {
-   "trades": 189,
-   "win_rate": 42.9,
-   "profit_factor": 1.1,
-   "avg_r": 0.059,
-   "total_r": 11.2,
+   "trades": 190,
+   "win_rate": 42.6,
+   "profit_factor": 1.09,
+   "avg_r": 0.053,
+   "total_r": 10.2,
    "max_dd_r": 11.3,
    "max_loss_streak": 6,
-   "t_stat": 0.66,
+   "t_stat": 0.6,
    "last_90d": {
     "trades": 54,
     "win_rate": 46.3,
@@ -204,14 +204,14 @@
    "status": "WEAK"
   },
   "macd_trend": {
-   "trades": 64,
-   "win_rate": 39.1,
-   "profit_factor": 1.26,
-   "avg_r": 0.159,
-   "total_r": 10.2,
+   "trades": 65,
+   "win_rate": 38.5,
+   "profit_factor": 1.23,
+   "avg_r": 0.141,
+   "total_r": 9.2,
    "max_dd_r": 5.1,
    "max_loss_streak": 5,
-   "t_stat": 0.86,
+   "t_stat": 0.77,
    "last_90d": {
     "trades": 15,
     "win_rate": 40.0,
@@ -283,7 +283,7 @@
   {
    "strategy": "ema_pullback",
    "side": "SELL",
-   "bars_ago": 1,
+   "bars_ago": 2,
    "sl": 3688.39,
    "rr": 2.0,
    "status": "WEAK"
@@ -291,7 +291,7 @@
   {
    "strategy": "pdh_pdl_sweep",
    "side": "BUY",
-   "bars_ago": 0,
+   "bars_ago": 1,
    "sl": 3586.27,
    "rr": 2.0,
    "status": "WEAK"
@@ -299,7 +299,7 @@
   {
    "strategy": "macd_trend",
    "side": "SELL",
-   "bars_ago": 1,
+   "bars_ago": 2,
    "sl": 3638.28,
    "rr": 2.0,
    "status": "WEAK"
