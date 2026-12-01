@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-12-01 12:07:02.235812+00:00",
+ "computed_at": "2026-12-01 13:07:03.082418+00:00",
  "bars_tested": 5999,
- "from": "2025-11-25 12:00:00+00:00",
+ "from": "2025-11-25 13:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 151,
@@ -129,14 +129,14 @@
    "status": "WEAK"
   },
   "connors_rsi2": {
-   "trades": 190,
-   "win_rate": 42.6,
-   "profit_factor": 1.09,
-   "avg_r": 0.053,
-   "total_r": 10.2,
+   "trades": 189,
+   "win_rate": 42.9,
+   "profit_factor": 1.1,
+   "avg_r": 0.059,
+   "total_r": 11.2,
    "max_dd_r": 11.3,
    "max_loss_streak": 6,
-   "t_stat": 0.6,
+   "t_stat": 0.66,
    "last_90d": {
     "trades": 54,
     "win_rate": 46.3,
@@ -179,23 +179,23 @@
    "status": "WEAK"
   },
   "bb_reversion": {
-   "trades": 128,
-   "win_rate": 43.0,
-   "profit_factor": 1.09,
-   "avg_r": 0.052,
-   "total_r": 6.6,
+   "trades": 129,
+   "win_rate": 43.4,
+   "profit_factor": 1.11,
+   "avg_r": 0.063,
+   "total_r": 8.1,
    "max_dd_r": 7.4,
    "max_loss_streak": 6,
-   "t_stat": 0.47,
+   "t_stat": 0.58,
    "last_90d": {
-    "trades": 32,
-    "win_rate": 43.8,
-    "profit_factor": 1.13,
-    "avg_r": 0.077,
-    "total_r": 2.5,
+    "trades": 33,
+    "win_rate": 45.5,
+    "profit_factor": 1.22,
+    "avg_r": 0.12,
+    "total_r": 4.0,
     "max_dd_r": 3.6,
     "max_loss_streak": 3,
-    "t_stat": 0.35
+    "t_stat": 0.54
    },
    "live": {
     "trades": 0
@@ -204,14 +204,14 @@
    "status": "WEAK"
   },
   "macd_trend": {
-   "trades": 66,
-   "win_rate": 37.9,
-   "profit_factor": 1.2,
-   "avg_r": 0.123,
-   "total_r": 8.1,
+   "trades": 65,
+   "win_rate": 38.5,
+   "profit_factor": 1.23,
+   "avg_r": 0.141,
+   "total_r": 9.2,
    "max_dd_r": 5.1,
    "max_loss_streak": 5,
-   "t_stat": 0.68,
+   "t_stat": 0.77,
    "last_90d": {
     "trades": 15,
     "win_rate": 40.0,
@@ -279,14 +279,5 @@
    "status": "LOSING"
   }
  },
- "firing": [
-  {
-   "strategy": "asian_sweep",
-   "side": "SELL",
-   "bars_ago": 2,
-   "sl": 3668.44,
-   "rr": 2.0,
-   "status": "LOSING"
-  }
- ]
+ "firing": []
 }
