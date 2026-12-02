@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-12-02 20:13:22.035943+00:00",
+ "computed_at": "2026-12-02 21:07:02.809339+00:00",
  "bars_tested": 5999,
- "from": "2025-11-26 20:00:00+00:00",
+ "from": "2025-11-26 21:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 152,
@@ -187,7 +187,7 @@
    "total_r": 6.2,
    "max_dd_r": 7.4,
    "max_loss_streak": 6,
-   "t_stat": 0.45,
+   "t_stat": 0.44,
    "last_90d": {
     "trades": 33,
     "win_rate": 45.5,
