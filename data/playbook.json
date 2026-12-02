@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-12-02 15:12:53.432262+00:00",
+ "computed_at": "2026-12-02 16:07:02.211849+00:00",
  "bars_tested": 5999,
- "from": "2025-11-26 15:00:00+00:00",
+ "from": "2025-11-26 16:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 151,
@@ -284,23 +284,15 @@
   {
    "strategy": "turtle_breakout",
    "side": "BUY",
-   "bars_ago": 1,
+   "bars_ago": 2,
    "sl": 3623.13,
    "rr": 2.0,
    "status": "PROVEN"
   },
   {
-   "strategy": "connors_rsi2",
-   "side": "SELL",
-   "bars_ago": 2,
-   "sl": 3663.78,
-   "rr": 1.5,
-   "status": "WEAK"
-  },
-  {
    "strategy": "bb_reversion",
    "side": "SELL",
-   "bars_ago": 0,
+   "bars_ago": 1,
    "sl": 3674.74,
    "rr": 1.5,
    "status": "WEAK"
