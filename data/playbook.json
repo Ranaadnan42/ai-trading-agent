@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-12-03 09:07:03.053181+00:00",
+ "computed_at": "2026-12-03 10:07:02.710490+00:00",
  "bars_tested": 5999,
- "from": "2025-11-27 09:00:00+00:00",
+ "from": "2025-11-27 10:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 151,
@@ -284,16 +284,24 @@
   {
    "strategy": "turtle_breakout",
    "side": "BUY",
-   "bars_ago": 2,
-   "sl": 3643.11,
+   "bars_ago": 0,
+   "sl": 3654.87,
    "rr": 2.0,
    "status": "PROVEN"
   },
   {
+   "strategy": "london_breakout",
+   "side": "BUY",
+   "bars_ago": 0,
+   "sl": 3637.26,
+   "rr": 2.0,
+   "status": "WEAK"
+  },
+  {
    "strategy": "bb_squeeze_break",
    "side": "BUY",
-   "bars_ago": 2,
-   "sl": 3644.58,
+   "bars_ago": 0,
+   "sl": 3648.77,
    "rr": 2.0,
    "status": "WEAK"
   }
