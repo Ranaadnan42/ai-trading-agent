@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-12-03 06:13:50.199910+00:00",
+ "computed_at": "2026-12-03 07:07:02.540002+00:00",
  "bars_tested": 5999,
- "from": "2025-11-27 06:00:00+00:00",
+ "from": "2025-11-27 07:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 152,
@@ -282,9 +282,25 @@
  },
  "firing": [
   {
+   "strategy": "turtle_breakout",
+   "side": "BUY",
+   "bars_ago": 0,
+   "sl": 3643.11,
+   "rr": 2.0,
+   "status": "PROVEN"
+  },
+  {
+   "strategy": "bb_squeeze_break",
+   "side": "BUY",
+   "bars_ago": 0,
+   "sl": 3644.58,
+   "rr": 2.0,
+   "status": "WEAK"
+  },
+  {
    "strategy": "macd_trend",
    "side": "SELL",
-   "bars_ago": 0,
+   "bars_ago": 1,
    "sl": 3675.72,
    "rr": 2.0,
    "status": "WEAK"
