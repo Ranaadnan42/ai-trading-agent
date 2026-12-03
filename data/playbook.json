@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-12-03 15:07:02.225386+00:00",
+ "computed_at": "2026-12-03 16:07:02.255166+00:00",
  "bars_tested": 5999,
- "from": "2025-11-27 15:00:00+00:00",
+ "from": "2025-11-27 16:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 151,
@@ -280,14 +280,5 @@
    "status": "LOSING"
   }
  },
- "firing": [
-  {
-   "strategy": "turtle_breakout",
-   "side": "BUY",
-   "bars_ago": 2,
-   "sl": 3704.89,
-   "rr": 2.0,
-   "status": "PROVEN"
-  }
- ]
+ "firing": []
 }
