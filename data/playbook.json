@@ -1,17 +1,17 @@
 {
- "computed_at": "2026-12-04 16:07:02.770109+00:00",
+ "computed_at": "2026-12-04 17:07:02.821524+00:00",
  "bars_tested": 5999,
- "from": "2025-11-28 18:00:00+00:00",
+ "from": "2025-11-28 19:00:00+00:00",
  "strategies": {
   "ema_pullback": {
-   "trades": 150,
-   "win_rate": 36.7,
-   "profit_factor": 1.08,
-   "avg_r": 0.053,
-   "total_r": 7.9,
+   "trades": 149,
+   "win_rate": 36.2,
+   "profit_factor": 1.06,
+   "avg_r": 0.04,
+   "total_r": 6.0,
    "max_dd_r": 15.1,
    "max_loss_streak": 10,
-   "t_stat": 0.46,
+   "t_stat": 0.35,
    "last_90d": {
     "trades": 39,
     "win_rate": 41.0,
@@ -282,17 +282,9 @@
  },
  "firing": [
   {
-   "strategy": "ema_pullback",
-   "side": "BUY",
-   "bars_ago": 2,
-   "sl": 3618.84,
-   "rr": 2.0,
-   "status": "WEAK"
-  },
-  {
    "strategy": "macd_trend",
    "side": "BUY",
-   "bars_ago": 1,
+   "bars_ago": 2,
    "sl": 3688.97,
    "rr": 2.0,
    "status": "WEAK"
