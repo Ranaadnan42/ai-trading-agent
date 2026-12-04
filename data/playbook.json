@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-12-04 07:13:01.677911+00:00",
+ "computed_at": "2026-12-04 08:07:02.266949+00:00",
  "bars_tested": 5999,
- "from": "2025-11-28 09:00:00+00:00",
+ "from": "2025-11-28 10:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 150,
@@ -55,23 +55,23 @@
    "status": "PROVEN"
   },
   "london_breakout": {
-   "trades": 31,
-   "win_rate": 45.2,
-   "profit_factor": 1.61,
-   "avg_r": 0.319,
-   "total_r": 9.9,
+   "trades": 32,
+   "win_rate": 43.8,
+   "profit_factor": 1.52,
+   "avg_r": 0.278,
+   "total_r": 8.9,
    "max_dd_r": 3.1,
    "max_loss_streak": 4,
-   "t_stat": 1.22,
+   "t_stat": 1.08,
    "last_90d": {
-    "trades": 9,
-    "win_rate": 44.4,
-    "profit_factor": 1.93,
-    "avg_r": 0.427,
-    "total_r": 3.8,
+    "trades": 10,
+    "win_rate": 40.0,
+    "profit_factor": 1.55,
+    "avg_r": 0.284,
+    "total_r": 2.8,
     "max_dd_r": 2.1,
     "max_loss_streak": 4,
-    "t_stat": 0.85
+    "t_stat": 0.6
    },
    "live": {
     "trades": 0
@@ -130,23 +130,23 @@
    "status": "WEAK"
   },
   "connors_rsi2": {
-   "trades": 191,
-   "win_rate": 42.4,
-   "profit_factor": 1.08,
-   "avg_r": 0.048,
-   "total_r": 9.2,
+   "trades": 192,
+   "win_rate": 42.2,
+   "profit_factor": 1.07,
+   "avg_r": 0.042,
+   "total_r": 8.2,
    "max_dd_r": 11.3,
-   "max_loss_streak": 6,
-   "t_stat": 0.54,
+   "max_loss_streak": 7,
+   "t_stat": 0.48,
    "last_90d": {
-    "trades": 55,
-    "win_rate": 45.5,
-    "profit_factor": 1.22,
-    "avg_r": 0.122,
-    "total_r": 6.7,
+    "trades": 56,
+    "win_rate": 44.6,
+    "profit_factor": 1.18,
+    "avg_r": 0.102,
+    "total_r": 5.7,
     "max_dd_r": 7.8,
-    "max_loss_streak": 6,
-    "t_stat": 0.72
+    "max_loss_streak": 7,
+    "t_stat": 0.61
    },
    "live": {
     "trades": 0
@@ -284,18 +284,18 @@
   {
    "strategy": "turtle_breakout",
    "side": "SELL",
-   "bars_ago": 1,
+   "bars_ago": 2,
    "sl": 3690.97,
    "rr": 2.0,
    "status": "PROVEN"
   },
   {
-   "strategy": "connors_rsi2",
-   "side": "BUY",
-   "bars_ago": 2,
-   "sl": 3640.46,
-   "rr": 1.5,
-   "status": "WEAK"
+   "strategy": "turtle_breakout",
+   "side": "SELL",
+   "bars_ago": 0,
+   "sl": 3674.44,
+   "rr": 2.0,
+   "status": "PROVEN"
   }
  ]
 }
