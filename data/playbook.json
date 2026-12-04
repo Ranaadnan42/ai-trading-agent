@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-12-04 15:07:02.709805+00:00",
+ "computed_at": "2026-12-04 16:07:02.770109+00:00",
  "bars_tested": 5999,
- "from": "2025-11-28 17:00:00+00:00",
+ "from": "2025-11-28 18:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 150,
@@ -284,7 +284,7 @@
   {
    "strategy": "ema_pullback",
    "side": "BUY",
-   "bars_ago": 1,
+   "bars_ago": 2,
    "sl": 3618.84,
    "rr": 2.0,
    "status": "WEAK"
@@ -292,7 +292,7 @@
   {
    "strategy": "macd_trend",
    "side": "BUY",
-   "bars_ago": 0,
+   "bars_ago": 1,
    "sl": 3688.97,
    "rr": 2.0,
    "status": "WEAK"
