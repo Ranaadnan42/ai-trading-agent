@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-12-04 12:12:47.331695+00:00",
+ "computed_at": "2026-12-04 15:07:02.709805+00:00",
  "bars_tested": 5999,
- "from": "2025-11-28 14:00:00+00:00",
+ "from": "2025-11-28 17:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 150,
@@ -29,23 +29,23 @@
    "status": "WEAK"
   },
   "turtle_breakout": {
-   "trades": 146,
-   "win_rate": 44.5,
-   "profit_factor": 1.51,
-   "avg_r": 0.283,
-   "total_r": 41.3,
+   "trades": 147,
+   "win_rate": 44.2,
+   "profit_factor": 1.49,
+   "avg_r": 0.274,
+   "total_r": 40.3,
    "max_dd_r": 8.8,
    "max_loss_streak": 6,
-   "t_stat": 2.34,
+   "t_stat": 2.27,
    "last_90d": {
-    "trades": 39,
-    "win_rate": 41.0,
-    "profit_factor": 1.37,
-    "avg_r": 0.221,
-    "total_r": 8.6,
-    "max_dd_r": 5.0,
+    "trades": 40,
+    "win_rate": 40.0,
+    "profit_factor": 1.31,
+    "avg_r": 0.19,
+    "total_r": 7.6,
+    "max_dd_r": 5.1,
     "max_loss_streak": 5,
-    "t_stat": 0.92
+    "t_stat": 0.81
    },
    "live": {
     "trades": 1,
@@ -80,23 +80,23 @@
    "status": "WEAK"
   },
   "asian_sweep": {
-   "trades": 88,
-   "win_rate": 23.9,
-   "profit_factor": 0.61,
-   "avg_r": -0.3,
-   "total_r": -26.4,
+   "trades": 89,
+   "win_rate": 24.7,
+   "profit_factor": 0.64,
+   "avg_r": -0.274,
+   "total_r": -24.4,
    "max_dd_r": 32.1,
    "max_loss_streak": 8,
-   "t_stat": -2.19,
+   "t_stat": -1.99,
    "last_90d": {
-    "trades": 21,
-    "win_rate": 33.3,
-    "profit_factor": 0.97,
-    "avg_r": -0.018,
-    "total_r": -0.4,
+    "trades": 22,
+    "win_rate": 36.4,
+    "profit_factor": 1.11,
+    "avg_r": 0.073,
+    "total_r": 1.6,
     "max_dd_r": 5.1,
     "max_loss_streak": 4,
-    "t_stat": -0.06
+    "t_stat": 0.23
    },
    "live": {
     "trades": 0
@@ -105,23 +105,23 @@
    "status": "LOSING"
   },
   "pdh_pdl_sweep": {
-   "trades": 129,
-   "win_rate": 33.3,
-   "profit_factor": 0.98,
-   "avg_r": -0.016,
-   "total_r": -2.0,
+   "trades": 130,
+   "win_rate": 33.8,
+   "profit_factor": 1.0,
+   "avg_r": -0.0,
+   "total_r": -0.0,
    "max_dd_r": 19.0,
    "max_loss_streak": 16,
-   "t_stat": -0.12,
+   "t_stat": -0.0,
    "last_90d": {
-    "trades": 38,
-    "win_rate": 31.6,
-    "profit_factor": 0.9,
-    "avg_r": -0.072,
-    "total_r": -2.7,
+    "trades": 39,
+    "win_rate": 33.3,
+    "profit_factor": 0.97,
+    "avg_r": -0.02,
+    "total_r": -0.8,
     "max_dd_r": 13.5,
     "max_loss_streak": 7,
-    "t_stat": -0.32
+    "t_stat": -0.09
    },
    "live": {
     "trades": 0
@@ -282,18 +282,18 @@
  },
  "firing": [
   {
-   "strategy": "asian_sweep",
+   "strategy": "ema_pullback",
    "side": "BUY",
    "bars_ago": 1,
-   "sl": 3625.66,
+   "sl": 3618.84,
    "rr": 2.0,
-   "status": "LOSING"
+   "status": "WEAK"
   },
   {
-   "strategy": "pdh_pdl_sweep",
+   "strategy": "macd_trend",
    "side": "BUY",
-   "bars_ago": 2,
-   "sl": 3623.5,
+   "bars_ago": 0,
+   "sl": 3688.97,
    "rr": 2.0,
    "status": "WEAK"
   }
