@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-12-07 05:07:03.407020+00:00",
+ "computed_at": "2026-12-07 06:07:02.006874+00:00",
  "bars_tested": 5999,
- "from": "2025-12-01 09:00:00+00:00",
+ "from": "2025-12-01 10:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 149,
@@ -280,5 +280,14 @@
    "status": "LOSING"
   }
  },
- "firing": []
+ "firing": [
+  {
+   "strategy": "connors_rsi2",
+   "side": "BUY",
+   "bars_ago": 0,
+   "sl": 3720.79,
+   "rr": 1.5,
+   "status": "WEAK"
+  }
+ ]
 }
