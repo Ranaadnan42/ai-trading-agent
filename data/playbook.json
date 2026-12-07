@@ -1,6 +1,6 @@
 {
- "computed_at": "2026-12-07 21:07:02.208041+00:00",
- "bars_tested": 5999,
+ "computed_at": "2026-12-07 22:07:01.964566+00:00",
+ "bars_tested": 6000,
  "from": "2025-12-02 02:00:00+00:00",
  "strategies": {
   "ema_pullback": {
@@ -284,18 +284,10 @@
   {
    "strategy": "ema_pullback",
    "side": "BUY",
-   "bars_ago": 1,
+   "bars_ago": 2,
    "sl": 3736.99,
    "rr": 2.0,
    "status": "WEAK"
-  },
-  {
-   "strategy": "engulf_extreme",
-   "side": "BUY",
-   "bars_ago": 2,
-   "sl": 3736.68,
-   "rr": 2.0,
-   "status": "LOSING"
   }
  ]
 }
