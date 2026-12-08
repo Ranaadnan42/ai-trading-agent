@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-12-08 13:07:01.904259+00:00",
+ "computed_at": "2026-12-08 14:07:02.524536+00:00",
  "bars_tested": 5999,
- "from": "2025-12-02 17:00:00+00:00",
+ "from": "2025-12-02 18:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 147,
@@ -80,14 +80,14 @@
    "status": "WEAK"
   },
   "asian_sweep": {
-   "trades": 89,
-   "win_rate": 24.7,
-   "profit_factor": 0.64,
-   "avg_r": -0.274,
-   "total_r": -24.4,
+   "trades": 88,
+   "win_rate": 23.9,
+   "profit_factor": 0.61,
+   "avg_r": -0.3,
+   "total_r": -26.4,
    "max_dd_r": 32.1,
    "max_loss_streak": 8,
-   "t_stat": -1.99,
+   "t_stat": -2.19,
    "last_90d": {
     "trades": 20,
     "win_rate": 40.0,
