@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-12-09 00:12:38.275708+00:00",
+ "computed_at": "2026-12-09 01:07:03.274259+00:00",
  "bars_tested": 5999,
- "from": "2025-12-03 04:00:00+00:00",
+ "from": "2025-12-03 05:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 147,
@@ -285,14 +285,6 @@
    "strategy": "connors_rsi2",
    "side": "BUY",
    "bars_ago": 2,
-   "sl": 3738.02,
-   "rr": 1.5,
-   "status": "WEAK"
-  },
-  {
-   "strategy": "connors_rsi2",
-   "side": "BUY",
-   "bars_ago": 1,
    "sl": 3735.32,
    "rr": 1.5,
    "status": "WEAK"
@@ -300,7 +292,7 @@
   {
    "strategy": "connors_rsi2",
    "side": "BUY",
-   "bars_ago": 0,
+   "bars_ago": 1,
    "sl": 3730.02,
    "rr": 1.5,
    "status": "WEAK"
@@ -308,10 +300,26 @@
   {
    "strategy": "bb_squeeze_break",
    "side": "SELL",
-   "bars_ago": 0,
+   "bars_ago": 1,
    "sl": 3781.27,
    "rr": 2.0,
    "status": "WEAK"
+  },
+  {
+   "strategy": "bb_reversion",
+   "side": "BUY",
+   "bars_ago": 0,
+   "sl": 3744.59,
+   "rr": 1.5,
+   "status": "WEAK"
+  },
+  {
+   "strategy": "engulf_extreme",
+   "side": "BUY",
+   "bars_ago": 0,
+   "sl": 3743.3,
+   "rr": 2.0,
+   "status": "LOSING"
   }
  ]
 }
