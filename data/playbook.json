@@ -1,17 +1,17 @@
 {
- "computed_at": "2026-12-10 02:07:02.732085+00:00",
+ "computed_at": "2026-12-10 03:07:02.208372+00:00",
  "bars_tested": 5999,
- "from": "2025-12-04 06:00:00+00:00",
+ "from": "2025-12-04 07:00:00+00:00",
  "strategies": {
   "ema_pullback": {
-   "trades": 149,
-   "win_rate": 36.2,
-   "profit_factor": 1.07,
-   "avg_r": 0.048,
-   "total_r": 7.1,
+   "trades": 150,
+   "win_rate": 36.0,
+   "profit_factor": 1.06,
+   "avg_r": 0.04,
+   "total_r": 6.1,
    "max_dd_r": 15.1,
    "max_loss_streak": 10,
-   "t_stat": 0.41,
+   "t_stat": 0.35,
    "last_90d": {
     "trades": 37,
     "win_rate": 37.8,
@@ -284,16 +284,8 @@
   {
    "strategy": "connors_rsi2",
    "side": "BUY",
-   "bars_ago": 0,
+   "bars_ago": 1,
    "sl": 3715.92,
-   "rr": 1.5,
-   "status": "WEAK"
-  },
-  {
-   "strategy": "bb_reversion",
-   "side": "SELL",
-   "bars_ago": 2,
-   "sl": 3857.0,
    "rr": 1.5,
    "status": "WEAK"
   }
