@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-12-10 14:17:16.490210+00:00",
+ "computed_at": "2026-12-10 15:07:02.896073+00:00",
  "bars_tested": 5999,
- "from": "2025-12-04 18:00:00+00:00",
+ "from": "2025-12-04 19:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 150,
@@ -284,7 +284,7 @@
   {
    "strategy": "ema_pullback",
    "side": "BUY",
-   "bars_ago": 0,
+   "bars_ago": 1,
    "sl": 3745.71,
    "rr": 2.0,
    "status": "WEAK"
