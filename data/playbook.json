@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-12-11 14:17:09.768833+00:00",
+ "computed_at": "2026-12-11 15:07:02.087600+00:00",
  "bars_tested": 5999,
- "from": "2025-12-05 18:00:00+00:00",
+ "from": "2025-12-05 19:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 150,
@@ -284,7 +284,7 @@
   {
    "strategy": "ny_continuation",
    "side": "BUY",
-   "bars_ago": 0,
+   "bars_ago": 1,
    "sl": 3695.88,
    "rr": 2.0,
    "status": "LOSING"
