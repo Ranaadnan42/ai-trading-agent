@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-12-11 08:07:02.761103+00:00",
+ "computed_at": "2026-12-11 09:07:01.866953+00:00",
  "bars_tested": 5999,
- "from": "2025-12-05 12:00:00+00:00",
+ "from": "2025-12-05 13:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 151,
@@ -284,7 +284,7 @@
   {
    "strategy": "london_breakout",
    "side": "BUY",
-   "bars_ago": 0,
+   "bars_ago": 1,
    "sl": 3634.07,
    "rr": 2.0,
    "status": "WEAK"
