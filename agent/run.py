@@ -137,7 +137,8 @@ def main():
         recent = [{k: t.get(k) for k in ("side", "pnl", "r", "exit_reason", "setup", "lesson")}
                   for t in memory.closed_trades()[-5:]]
         news_text = news_text + "\nMARKET RESEARCH (web, today): " + news.market_research()
-        ctx = brain.build_context(mkt, acct, positions, news_text, memory.lessons(), recent, pb_text)
+        ctx = brain.build_context(mkt, acct, positions, news_text, memory.lessons(), recent, pb_text,
+                                  trades_today=len(memory.trades_opened_on(today)))
         d = brain.committee_decide(ctx, mkt)
         log = {"action": d["action"], "price": mkt["bid"],
                "votes": [{"member": v["member"], "action": v["action"],

@@ -44,8 +44,15 @@ Answer ONLY with JSON:
 For HOLD, sl and tp can be null."""
 
 
-def build_context(mkt, account, positions, news_text, lessons, recent, playbook_text="not available"):
+def build_context(mkt, account, positions, news_text, lessons, recent, playbook_text="not available", trades_today=0):
+    hour = int(str(mkt["time"])[11:13]) if len(str(mkt["time"])) > 13 else 12
+    left = max(config.DAILY_TRADE_TARGET - trades_today, 0)
+    target = (f"DAILY TARGET (owner): {config.DAILY_TRADE_TARGET} trades per day. Done today: {trades_today}. "
+              + ("Target reached - only an excellent setup now." if not left else
+                 f"{left} still to take. " + ("Day is getting late (UTC) - take the best reasonable WITH-TREND setup available now rather than waiting for a perfect one."
+                                              if hour >= 12 else "Look actively for a reasonable WITH-TREND setup.")))
     return "\n".join([
+        target if config.LEARN_MODE else "",
         f"ACCOUNT: balance {account['balance']:.2f}, equity {account['equity']:.2f}. Open positions: {json.dumps(positions) if positions else 'none'}",
         f"CURRENT PRICE: bid {mkt['bid']:.2f} ask {mkt['ask']:.2f} (UTC {mkt['time']})",
         f"SIZING LIMIT: small account - the stop-loss can be at most "

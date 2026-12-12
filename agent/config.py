@@ -21,6 +21,7 @@ RISK_PCT = min(_f("RISK_PCT", 1.0), 2.0)          # % of balance risked per trad
 MIN_LOT_MAX_RISK_PCT = min(_f("MIN_LOT_MAX_RISK_PCT", 3.0), 3.0)   # was 5%: one trade lost ~$49 (3x the others)
 MAX_DAILY_LOSS_PCT = 3.0                          # stop trading for the day after -3%
 MAX_TRADES_PER_DAY = 3
+DAILY_TRADE_TARGET = 2                            # owner: aim for 2 trades a day (learn mode)
 MAX_OPEN_POSITIONS = 1
 MIN_RR = 1.5                                      # take-profit must be >= 1.5x stop distance
 MIN_SL_ATR, MAX_SL_ATR = 1.0, 3.0                 # was 0.6: stops sat inside normal gold noise and got hit within hours
@@ -30,6 +31,9 @@ MIN_AGREE = 2                                     # at least 2 AIs must agree on
 # and a PROVEN playbook strategy is not required. Trend filter, stop rules and risk caps still apply.
 # Before real money: set GitHub repo variable LEARN_MODE=0.
 LEARN_MODE = _f("LEARN_MODE", 1) > 0
+if LEARN_MODE:
+    MAX_TRADES_PER_DAY = DAILY_TRADE_TARGET       # exactly the owner's 2 a day, no more
+    MAX_DAILY_LOSS_PCT = 6.5                      # one 3% loss must not end the day before the 2nd trade
 TREND_FILTER = _f("TREND_FILTER", 1) > 0          # code-level: never trade against the 4H+Daily trend (EMA50)
 MAX_SPREAD = _f("MAX_SPREAD", 0.6)                # skip if gold spread is wider (in $)
 PLAYBOOK_GATE = _f("PLAYBOOK_GATE", 1) > 0           # trade only when a PROVEN backtested strategy confirms
