@@ -148,7 +148,14 @@ def main():
             lv = risk.check_levels(side, entry, d["sl"], d["tp"], mkt["atr"])
             confirm = playbook.confirming(pb, side) if pb else []
             log["playbook"] = confirm
-            if config.PLAYBOOK_GATE and pb and playbook.any_proven(pb) and not confirm:
+            h4, d1 = mkt["h4"], mkt["d1"]
+            up = h4["close"] > h4["ema50"] and d1["close"] > d1["ema50"]
+            down = h4["close"] < h4["ema50"] and d1["close"] < d1["ema50"]
+            if config.TREND_FILTER and not ((side == "BUY" and up) or (side == "SELL" and down)):
+                # all 3 losses were SELLs while gold was turning up: AI read the trend late. Code now decides the trend.
+                log.update(action="REJECTED", why=f"{side} against 4H/Daily trend (4H {h4['close']} vs EMA50 {h4['ema50']}, "
+                                                  f"D1 {d1['close']} vs EMA50 {d1['ema50']})")
+            elif config.PLAYBOOK_GATE and pb and playbook.any_proven(pb) and not confirm:
                 log.update(action="REJECTED", why=f"no PROVEN playbook strategy confirms {side} on the last 1H bars")
             elif isinstance(lv, str):
                 log.update(action="REJECTED", why=lv)

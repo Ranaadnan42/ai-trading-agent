@@ -55,12 +55,21 @@ def _gemini(model, system, user):
 def _openai_style(url, key, model, system, user, extra_headers=None):
     headers = {"Authorization": f"Bearer {key}", **(extra_headers or {})}
     # max_tokens matters: without it Groq reserves the model maximum and answers 429 "request too large"
-    body = {"model": model, "temperature": 0.2, "max_tokens": 900,
+    # 900 was too small: reasoning models (gpt-oss, free OpenRouter ones) spent it all on thinking and
+    # returned empty/cut JSON (~70% of committee votes were ERROR). More room + low reasoning effort.
+    body = {"model": model, "temperature": 0.2, "max_tokens": 3000,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+    if "gpt-oss" in model:
+        body["reasoning_effort"] = "low"
+    if "openrouter.ai" in url:
+        body["reasoning"] = {"effort": "low", "exclude": True}
     r = requests.post(url, headers=headers, json=body, timeout=TIMEOUT)
     if r.status_code >= 400:
         raise RuntimeError(f"HTTP {r.status_code}: {r.text[:200]} ... {r.text[200:420]}")
-    return r.json()["choices"][0]["message"]["content"]
+    txt = r.json()["choices"][0]["message"].get("content")
+    if not txt or not str(txt).strip():
+        raise RuntimeError("empty answer (model used all tokens on reasoning)")
+    return txt
 
 
 _groq_cache = None
@@ -125,11 +134,17 @@ def ask(member, system, user, retries=2):
                     txt = _openai_style("https://openrouter.ai/api/v1/chat/completions",
                                         os.environ["OPENROUTER_API_KEY"], model, system, user,
                                         {"X-Title": "AI Trading Agent"})
-                return parse_json(txt), f"[{model}] {txt}"
+                js = parse_json(txt)
+                if js is None:
+                    raise RuntimeError(f"no valid JSON: {txt[:120]}")
+                return js, f"[{model}] {txt}"
             except Exception as e:
                 last_err = f"[{model}] {type(e).__name__}: {str(e)[:450]}"
                 print("AI error", member["name"], last_err)
-                time.sleep(3 * (attempt + 1))
+                if "429" in str(e) or "503" in str(e):
+                    time.sleep(20 * (attempt + 1))   # rate limit / overload: wait properly before retry
+                else:
+                    time.sleep(3 * (attempt + 1))
     return None, last_err
 
 

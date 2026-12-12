@@ -18,14 +18,15 @@ CONTRACT_SIZE = _f("CONTRACT_SIZE", 100)          # 1 lot gold = 100 oz -> $100 
 # ---- Risk rules (hard-locked) ----
 RISK_PCT = min(_f("RISK_PCT", 1.0), 2.0)          # % of balance risked per trade, never above 2
 # Smallest lot (0.01 gold = $1 per $1 move) can exceed RISK_PCT on a small account; allow it up to this cap.
-MIN_LOT_MAX_RISK_PCT = min(_f("MIN_LOT_MAX_RISK_PCT", 5.0), 6.0)
+MIN_LOT_MAX_RISK_PCT = min(_f("MIN_LOT_MAX_RISK_PCT", 3.0), 3.0)   # was 5%: one trade lost ~$49 (3x the others)
 MAX_DAILY_LOSS_PCT = 3.0                          # stop trading for the day after -3%
 MAX_TRADES_PER_DAY = 3
 MAX_OPEN_POSITIONS = 1
 MIN_RR = 1.5                                      # take-profit must be >= 1.5x stop distance
-MIN_SL_ATR, MAX_SL_ATR = 0.6, 3.0                 # stop distance must be sane vs 1h ATR
+MIN_SL_ATR, MAX_SL_ATR = 1.0, 3.0                 # was 0.6: stops sat inside normal gold noise and got hit within hours
 MIN_CONFIDENCE = 60
 MIN_AGREE = 2                                     # at least 2 AIs must agree on direction
+TREND_FILTER = _f("TREND_FILTER", 1) > 0          # code-level: never trade against the 4H+Daily trend (EMA50)
 MAX_SPREAD = _f("MAX_SPREAD", 0.6)                # skip if gold spread is wider (in $)
 PLAYBOOK_GATE = _f("PLAYBOOK_GATE", 1) > 0           # trade only when a PROVEN backtested strategy confirms
 BREAKEVEN_AT_R = 1.0                              # move SL to entry after +1R
