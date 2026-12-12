@@ -26,6 +26,10 @@ MIN_RR = 1.5                                      # take-profit must be >= 1.5x 
 MIN_SL_ATR, MAX_SL_ATR = 1.0, 3.0                 # was 0.6: stops sat inside normal gold noise and got hit within hours
 MIN_CONFIDENCE = 60
 MIN_AGREE = 2                                     # at least 2 AIs must agree on direction
+# LEARN MODE (demo only!): trade more often to learn faster - 1 AI is enough if no AI says the opposite,
+# and a PROVEN playbook strategy is not required. Trend filter, stop rules and risk caps still apply.
+# Before real money: set GitHub repo variable LEARN_MODE=0.
+LEARN_MODE = _f("LEARN_MODE", 1) > 0
 TREND_FILTER = _f("TREND_FILTER", 1) > 0          # code-level: never trade against the 4H+Daily trend (EMA50)
 MAX_SPREAD = _f("MAX_SPREAD", 0.6)                # skip if gold spread is wider (in $)
 PLAYBOOK_GATE = _f("PLAYBOOK_GATE", 1) > 0           # trade only when a PROVEN backtested strategy confirms

@@ -60,6 +60,10 @@ def build_context(mkt, account, positions, news_text, lessons, recent, playbook_
         "STRATEGY PLAYBOOK (world-known strategies, backtested on this exact broker data):\n" + playbook_text,
         "RECENT CLOSED TRADES: " + (json.dumps(recent) if recent else "none yet"),
         "LESSONS LEARNED:\n" + lessons,
+        ("LEARN MODE (demo account): the owner wants the agent to trade more and learn from every trade. "
+         "A PROVEN playbook strategy is NOT required now - if the top-down read (trend, zone, liquidity, trigger) "
+         "gives a reasonable trade WITH the 4H/Daily trend and a sane SL/TP, take it instead of waiting for perfection."
+         if config.LEARN_MODE else ""),
         "Decide now.",
     ])
 
@@ -100,7 +104,8 @@ def committee_decide(context, mkt, ask=llm.ask):
     sells = [v for v in votes if v["action"] == "SELL"]
     decision = {"action": "HOLD", "votes": votes}
     for side, group, other in (("BUY", buys, sells), ("SELL", sells, buys)):
-        if len(group) >= config.MIN_AGREE and not other:
+        need = 1 if config.LEARN_MODE else config.MIN_AGREE
+        if len(group) >= need and not other:
             decision.update({
                 "action": side,
                 "sl": statistics.median(float(v["said"]["sl"]) for v in group),

@@ -1,4 +1,6 @@
 """High-impact USD news filter (NFP, CPI, FOMC...). Free weekly calendar feed."""
+import json
+import os
 from datetime import datetime, timedelta, timezone
 
 import requests
@@ -39,3 +41,35 @@ def news_status(now=None):
     if blocking:
         return True, "BLOCKED by news: " + ", ".join(e["title"] for e in blocking)
     return False, txt
+
+
+RESEARCH_FILE = os.path.join(config.DATA_DIR, "research.json")
+
+
+def market_research(max_age_h=3):
+    """Deep search: live web research on what drives gold today (Groq compound = web search). Cached ~3h."""
+    try:
+        old = json.load(open(RESEARCH_FILE))
+        if datetime.now(timezone.utc) - datetime.fromisoformat(old["at"]) < timedelta(hours=max_age_h):
+            return old["text"]
+    except Exception:
+        pass
+    key = os.getenv("GROQ_API_KEY")
+    if not key:
+        return "not available"
+    q = ("Search the web now. For gold (XAUUSD) give in max 120 words: current price area, today's main drivers "
+         "(USD/DXY, US yields, Fed expectations, geopolitics, central bank buying), key support/resistance levels "
+         "analysts watch, and the overall bias (bullish/bearish/neutral) with the date of the info. Facts only.")
+    for model in ("groq/compound", "groq/compound-mini"):
+        try:
+            r = requests.post("https://api.groq.com/openai/v1/chat/completions", timeout=60,
+                              headers={"Authorization": f"Bearer {key}"},
+                              json={"model": model, "temperature": 0.2, "max_tokens": 700,
+                                    "messages": [{"role": "user", "content": q}]})
+            txt = (r.json()["choices"][0]["message"].get("content") or "").strip()
+            if txt:
+                json.dump({"at": datetime.now(timezone.utc).isoformat(), "text": txt[:1500]}, open(RESEARCH_FILE, "w"))
+                return txt[:1500]
+        except Exception as e:
+            print("research failed", model, e)
+    return "not available"

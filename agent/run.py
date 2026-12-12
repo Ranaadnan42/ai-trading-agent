@@ -136,6 +136,7 @@ def main():
 
         recent = [{k: t.get(k) for k in ("side", "pnl", "r", "exit_reason", "setup", "lesson")}
                   for t in memory.closed_trades()[-5:]]
+        news_text = news_text + "\nMARKET RESEARCH (web, today): " + news.market_research()
         ctx = brain.build_context(mkt, acct, positions, news_text, memory.lessons(), recent, pb_text)
         d = brain.committee_decide(ctx, mkt)
         log = {"action": d["action"], "price": mkt["bid"],
@@ -155,7 +156,7 @@ def main():
                 # all 3 losses were SELLs while gold was turning up: AI read the trend late. Code now decides the trend.
                 log.update(action="REJECTED", why=f"{side} against 4H/Daily trend (4H {h4['close']} vs EMA50 {h4['ema50']}, "
                                                   f"D1 {d1['close']} vs EMA50 {d1['ema50']})")
-            elif config.PLAYBOOK_GATE and pb and playbook.any_proven(pb) and not confirm:
+            elif config.PLAYBOOK_GATE and not config.LEARN_MODE and pb and playbook.any_proven(pb) and not confirm:
                 log.update(action="REJECTED", why=f"no PROVEN playbook strategy confirms {side} on the last 1H bars")
             elif isinstance(lv, str):
                 log.update(action="REJECTED", why=lv)
