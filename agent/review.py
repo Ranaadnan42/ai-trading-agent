@@ -7,7 +7,7 @@ Risk rules in config.py are NOT touched; only the agent's judgment improves.
 import json
 from datetime import timedelta
 
-from . import config, llm, memory, notify
+from . import config, llm, memory, news, notify
 
 SYSTEM = """You are the trading agent doing your nightly self-review. You trade gold swing setups.
 Look at today's trades, the decisions where you held or were rejected, and your current lessons.
@@ -17,6 +17,9 @@ Never suggest increasing risk, removing stop-losses, or breaking hard rules.
 Balance matters: lessons must come from REAL closed trades. If there were few or no trades, do NOT add new
 "do not trade" rules - instead remove or relax rules that blocked reasonable trend trades (an agent that never
 trades cannot learn or earn). Keep at most 10 bullets, and at least half must describe when TO take a trade.
+You also get strategies learned tonight from the web. Compare them with your REAL trades (the "setup" names):
+keep ideas that fit gold now as concrete "TRY:" bullets (only WITH the 4H/Daily trend), drop ones your own trades
+already proved wrong. Your own real results always beat what the internet says.
 Reply as JSON: {"lessons": "- bullet\\n- bullet ...", "summary": "2-3 sentence honest summary of today"}"""
 
 
@@ -33,6 +36,7 @@ def main():
         "today_trades": day_trades,
         "today_decisions": [{k: d.get(k) for k in ("time", "action", "why", "price", "votes")} for d in day_decisions][-30:],
         "current_lessons": memory.lessons(),
+        "strategies_learned_from_web_tonight": news.strategy_research() or news.web_strategies(),
     }
     summary = "No AI available for review."
     for m in llm.available_members():

@@ -2,7 +2,7 @@
 import json
 import statistics
 
-from . import config, llm
+from . import config, llm, news
 
 SYSTEM = f"""You are one member of a 3-member AI trading committee for {config.SYMBOL} (gold), a swing trader using top-down analysis (Daily -> 4H -> 1H -> 15M).
 Your only goal is long-term profit with small drawdowns. Capital protection comes first.
@@ -67,6 +67,8 @@ def build_context(mkt, account, positions, news_text, lessons, recent, playbook_
         "STRATEGY PLAYBOOK (world-known strategies, backtested on this exact broker data):\n" + playbook_text,
         "RECENT CLOSED TRADES: " + (json.dumps(recent) if recent else "none yet"),
         "LESSONS LEARNED:\n" + lessons,
+        "STRATEGIES LEARNED FROM THE WEB (not yet proven by your own trades - use one only WITH the 4H/Daily trend "
+        "and write its name in \"setup\" so the nightly review can judge it):\n" + news.web_strategies(),
         ("LEARN MODE (demo account): the owner wants the agent to trade more and learn from every trade. "
          "A PROVEN playbook strategy is NOT required now - if the top-down read (trend, zone, liquidity, trigger) "
          "gives a reasonable trade WITH the 4H/Daily trend and a sane SL/TP, take it instead of waiting for perfection."

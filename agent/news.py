@@ -73,3 +73,39 @@ def market_research(max_age_h=3):
         except Exception as e:
             print("research failed", model, e)
     return "not available"
+
+
+WEB_STRATS = os.path.join(config.DATA_DIR, "web_strategies.md")
+
+
+def strategy_research():
+    """Nightly: learn gold strategies from the web (Google-style search via Groq compound) -> data/web_strategies.md."""
+    key = os.getenv("GROQ_API_KEY")
+    if not key:
+        return ""
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    q = (f"Today is {today}. Search the web (trading education sites, prop-firm blogs, TradingView ideas, YouTube "
+         "summaries, research) for gold XAUUSD intraday and swing strategies that traders say work in the CURRENT "
+         "market. Give 5 concrete, rule-based strategies, each: name | market condition it needs (trend/range/news) | "
+         "exact entry trigger (timeframe, candle/indicator/level) | stop-loss rule | take-profit rule | when it fails. "
+         "Skip hype, signals selling and martingale/grid. Max 350 words.")
+    for model in ("groq/compound", "groq/compound-mini"):
+        try:
+            r = requests.post("https://api.groq.com/openai/v1/chat/completions", timeout=90,
+                              headers={"Authorization": f"Bearer {key}"},
+                              json={"model": model, "temperature": 0.3, "max_tokens": 1200,
+                                    "messages": [{"role": "user", "content": q}]})
+            txt = (r.json()["choices"][0]["message"].get("content") or "").strip()
+            if txt:
+                open(WEB_STRATS, "w").write(f"# Strategies learned from the web ({today})\n\n{txt[:3000]}\n")
+                return txt[:3000]
+        except Exception as e:
+            print("strategy research failed", model, e)
+    return ""
+
+
+def web_strategies():
+    try:
+        return open(WEB_STRATS).read()[:2500]
+    except Exception:
+        return "none yet"
