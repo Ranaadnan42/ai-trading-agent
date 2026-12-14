@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-12-14 01:07:02.476495+00:00",
+ "computed_at": "2026-12-14 02:07:02.530328+00:00",
  "bars_tested": 5999,
- "from": "2025-12-08 05:00:00+00:00",
+ "from": "2025-12-08 06:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 147,
@@ -284,7 +284,7 @@
   {
    "strategy": "pdh_pdl_sweep",
    "side": "SELL",
-   "bars_ago": 0,
+   "bars_ago": 1,
    "sl": 3757.38,
    "rr": 2.0,
    "status": "WEAK"
