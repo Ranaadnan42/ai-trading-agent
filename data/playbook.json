@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-12-13 23:13:08.183497+00:00",
+ "computed_at": "2026-12-14 00:07:02.733730+00:00",
  "bars_tested": 5999,
- "from": "2025-12-08 03:00:00+00:00",
+ "from": "2025-12-08 04:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 148,
@@ -38,14 +38,14 @@
    "max_loss_streak": 6,
    "t_stat": 2.17,
    "last_90d": {
-    "trades": 41,
-    "win_rate": 36.6,
-    "profit_factor": 1.14,
-    "avg_r": 0.088,
-    "total_r": 3.6,
+    "trades": 40,
+    "win_rate": 37.5,
+    "profit_factor": 1.18,
+    "avg_r": 0.115,
+    "total_r": 4.6,
     "max_dd_r": 8.1,
     "max_loss_streak": 5,
-    "t_stat": 0.39
+    "t_stat": 0.5
    },
    "live": {
     "trades": 1,
@@ -64,14 +64,14 @@
    "max_loss_streak": 4,
    "t_stat": 1.0,
    "last_90d": {
-    "trades": 10,
-    "win_rate": 40.0,
-    "profit_factor": 1.55,
-    "avg_r": 0.284,
-    "total_r": 2.8,
-    "max_dd_r": 2.1,
-    "max_loss_streak": 4,
-    "t_stat": 0.6
+    "trades": 9,
+    "win_rate": 44.4,
+    "profit_factor": 1.93,
+    "avg_r": 0.427,
+    "total_r": 3.8,
+    "max_dd_r": 2.0,
+    "max_loss_streak": 3,
+    "t_stat": 0.85
    },
    "live": {
     "trades": 0
@@ -139,14 +139,14 @@
    "max_loss_streak": 7,
    "t_stat": 0.28,
    "last_90d": {
-    "trades": 55,
-    "win_rate": 45.5,
-    "profit_factor": 1.22,
-    "avg_r": 0.123,
-    "total_r": 6.7,
-    "max_dd_r": 7.8,
+    "trades": 54,
+    "win_rate": 44.4,
+    "profit_factor": 1.17,
+    "avg_r": 0.097,
+    "total_r": 5.3,
+    "max_dd_r": 7.1,
     "max_loss_streak": 7,
-    "t_stat": 0.72
+    "t_stat": 0.57
    },
    "live": {
     "trades": 0
@@ -189,14 +189,14 @@
    "max_loss_streak": 6,
    "t_stat": 0.47,
    "last_90d": {
-    "trades": 28,
-    "win_rate": 50.0,
-    "profit_factor": 1.46,
-    "avg_r": 0.235,
-    "total_r": 6.6,
+    "trades": 27,
+    "win_rate": 51.9,
+    "profit_factor": 1.57,
+    "avg_r": 0.281,
+    "total_r": 7.6,
     "max_dd_r": 2.6,
     "max_loss_streak": 2,
-    "t_stat": 0.98
+    "t_stat": 1.15
    },
    "live": {
     "trades": 0
