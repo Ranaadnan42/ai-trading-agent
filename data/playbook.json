@@ -1,6 +1,6 @@
 {
- "computed_at": "2026-12-15 21:10:54.047988+00:00",
- "bars_tested": 5999,
+ "computed_at": "2026-12-15 22:07:02.327400+00:00",
+ "bars_tested": 6000,
  "from": "2025-12-10 02:00:00+00:00",
  "strategies": {
   "ema_pullback": {
@@ -280,14 +280,5 @@
    "status": "LOSING"
   }
  },
- "firing": [
-  {
-   "strategy": "bb_reversion",
-   "side": "SELL",
-   "bars_ago": 2,
-   "sl": 3735.54,
-   "rr": 1.5,
-   "status": "WEAK"
-  }
- ]
+ "firing": []
 }
