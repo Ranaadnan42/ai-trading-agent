@@ -1,26 +1,26 @@
 {
- "computed_at": "2026-12-15 18:07:02.337574+00:00",
+ "computed_at": "2026-12-15 19:07:01.842153+00:00",
  "bars_tested": 5999,
- "from": "2025-12-09 23:00:00+00:00",
+ "from": "2025-12-10 00:00:00+00:00",
  "strategies": {
   "ema_pullback": {
-   "trades": 148,
-   "win_rate": 35.1,
-   "profit_factor": 1.02,
-   "avg_r": 0.015,
-   "total_r": 2.2,
+   "trades": 149,
+   "win_rate": 34.9,
+   "profit_factor": 1.01,
+   "avg_r": 0.008,
+   "total_r": 1.2,
    "max_dd_r": 14.1,
    "max_loss_streak": 9,
-   "t_stat": 0.13,
+   "t_stat": 0.07,
    "last_90d": {
-    "trades": 37,
-    "win_rate": 35.1,
-    "profit_factor": 1.06,
-    "avg_r": 0.042,
-    "total_r": 1.6,
+    "trades": 38,
+    "win_rate": 34.2,
+    "profit_factor": 1.02,
+    "avg_r": 0.015,
+    "total_r": 0.6,
     "max_dd_r": 5.1,
     "max_loss_streak": 4,
-    "t_stat": 0.18
+    "t_stat": 0.06
    },
    "live": {
     "trades": 0
@@ -230,23 +230,23 @@
    "status": "WEAK"
   },
   "engulf_extreme": {
-   "trades": 81,
-   "win_rate": 25.9,
-   "profit_factor": 0.63,
-   "avg_r": -0.273,
-   "total_r": -22.1,
-   "max_dd_r": 22.9,
-   "max_loss_streak": 13,
-   "t_stat": -1.95,
+   "trades": 82,
+   "win_rate": 25.6,
+   "profit_factor": 0.62,
+   "avg_r": -0.282,
+   "total_r": -23.1,
+   "max_dd_r": 23.9,
+   "max_loss_streak": 14,
+   "t_stat": -2.04,
    "last_90d": {
-    "trades": 23,
-    "win_rate": 8.7,
-    "profit_factor": 0.16,
-    "avg_r": -0.779,
-    "total_r": -17.9,
-    "max_dd_r": 16.9,
-    "max_loss_streak": 13,
-    "t_stat": -4.77
+    "trades": 24,
+    "win_rate": 8.3,
+    "profit_factor": 0.15,
+    "avg_r": -0.788,
+    "total_r": -18.9,
+    "max_dd_r": 17.9,
+    "max_loss_streak": 14,
+    "t_stat": -5.03
    },
    "live": {
     "trades": 0
@@ -284,10 +284,18 @@
   {
    "strategy": "turtle_breakout",
    "side": "BUY",
-   "bars_ago": 0,
+   "bars_ago": 1,
    "sl": 3683.97,
    "rr": 2.0,
    "status": "PROVEN"
+  },
+  {
+   "strategy": "bb_reversion",
+   "side": "SELL",
+   "bars_ago": 0,
+   "sl": 3735.54,
+   "rr": 1.5,
+   "status": "WEAK"
   }
  ]
 }
