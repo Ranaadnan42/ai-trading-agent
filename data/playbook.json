@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-12-15 17:07:02.577160+00:00",
+ "computed_at": "2026-12-15 18:07:02.337574+00:00",
  "bars_tested": 5999,
- "from": "2025-12-09 21:00:00+00:00",
+ "from": "2025-12-09 23:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 148,
@@ -80,23 +80,23 @@
    "status": "WEAK"
   },
   "asian_sweep": {
-   "trades": 77,
-   "win_rate": 22.1,
+   "trades": 78,
+   "win_rate": 21.8,
    "profit_factor": 0.55,
-   "avg_r": -0.352,
-   "total_r": -27.1,
+   "avg_r": -0.361,
+   "total_r": -28.1,
    "max_dd_r": 30.9,
    "max_loss_streak": 8,
-   "t_stat": -2.47,
+   "t_stat": -2.56,
    "last_90d": {
-    "trades": 17,
-    "win_rate": 41.2,
-    "profit_factor": 1.37,
-    "avg_r": 0.218,
-    "total_r": 3.7,
+    "trades": 18,
+    "win_rate": 38.9,
+    "profit_factor": 1.24,
+    "avg_r": 0.15,
+    "total_r": 2.7,
     "max_dd_r": 4.1,
     "max_loss_streak": 3,
-    "t_stat": 0.59
+    "t_stat": 0.42
    },
    "live": {
     "trades": 0
@@ -280,5 +280,14 @@
    "status": "LOSING"
   }
  },
- "firing": []
+ "firing": [
+  {
+   "strategy": "turtle_breakout",
+   "side": "BUY",
+   "bars_ago": 0,
+   "sl": 3683.97,
+   "rr": 2.0,
+   "status": "PROVEN"
+  }
+ ]
 }
