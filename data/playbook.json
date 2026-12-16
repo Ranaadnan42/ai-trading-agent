@@ -1,26 +1,26 @@
 {
- "computed_at": "2026-12-16 15:07:03.080421+00:00",
- "bars_tested": 5999,
- "from": "2025-12-10 19:00:00+00:00",
+ "computed_at": "2026-12-16 22:07:02.468908+00:00",
+ "bars_tested": 6000,
+ "from": "2025-12-11 02:00:00+00:00",
  "strategies": {
   "ema_pullback": {
-   "trades": 149,
-   "win_rate": 34.9,
-   "profit_factor": 1.01,
-   "avg_r": 0.008,
-   "total_r": 1.2,
+   "trades": 150,
+   "win_rate": 35.3,
+   "profit_factor": 1.03,
+   "avg_r": 0.021,
+   "total_r": 3.1,
    "max_dd_r": 14.1,
    "max_loss_streak": 9,
-   "t_stat": 0.07,
+   "t_stat": 0.18,
    "last_90d": {
-    "trades": 38,
-    "win_rate": 34.2,
-    "profit_factor": 1.02,
-    "avg_r": 0.015,
-    "total_r": 0.6,
+    "trades": 39,
+    "win_rate": 35.9,
+    "profit_factor": 1.1,
+    "avg_r": 0.065,
+    "total_r": 2.5,
     "max_dd_r": 5.1,
     "max_loss_streak": 4,
-    "t_stat": 0.06
+    "t_stat": 0.28
    },
    "live": {
     "trades": 0
@@ -48,11 +48,11 @@
     "t_stat": 0.76
    },
    "live": {
-    "trades": 3,
-    "total_r": -2.99
+    "trades": 4,
+    "total_r": -4.22
    },
-   "proven": true,
-   "status": "PROVEN"
+   "proven": false,
+   "status": "WEAK"
   },
   "london_breakout": {
    "trades": 31,
@@ -114,14 +114,14 @@
    "max_loss_streak": 8,
    "t_stat": 0.54,
    "last_90d": {
-    "trades": 29,
-    "win_rate": 31.0,
-    "profit_factor": 0.88,
-    "avg_r": -0.086,
-    "total_r": -2.5,
+    "trades": 28,
+    "win_rate": 32.1,
+    "profit_factor": 0.92,
+    "avg_r": -0.053,
+    "total_r": -1.5,
     "max_dd_r": 10.3,
     "max_loss_streak": 7,
-    "t_stat": -0.33
+    "t_stat": -0.2
    },
    "live": {
     "trades": 0
@@ -130,14 +130,14 @@
    "status": "WEAK"
   },
   "connors_rsi2": {
-   "trades": 188,
-   "win_rate": 41.0,
-   "profit_factor": 1.02,
-   "avg_r": 0.012,
-   "total_r": 2.3,
+   "trades": 187,
+   "win_rate": 40.6,
+   "profit_factor": 1.01,
+   "avg_r": 0.004,
+   "total_r": 0.8,
    "max_dd_r": 12.8,
    "max_loss_streak": 7,
-   "t_stat": 0.13,
+   "t_stat": 0.05,
    "last_90d": {
     "trades": 52,
     "win_rate": 46.2,
@@ -180,22 +180,22 @@
    "status": "WEAK"
   },
   "bb_reversion": {
-   "trades": 111,
-   "win_rate": 43.2,
-   "profit_factor": 1.1,
-   "avg_r": 0.059,
-   "total_r": 6.5,
+   "trades": 112,
+   "win_rate": 42.9,
+   "profit_factor": 1.09,
+   "avg_r": 0.049,
+   "total_r": 5.5,
    "max_dd_r": 7.3,
    "max_loss_streak": 6,
-   "t_stat": 0.5,
+   "t_stat": 0.42,
    "last_90d": {
     "trades": 28,
     "win_rate": 50.0,
     "profit_factor": 1.46,
     "avg_r": 0.234,
     "total_r": 6.6,
-    "max_dd_r": 2.6,
-    "max_loss_streak": 2,
+    "max_dd_r": 3.1,
+    "max_loss_streak": 3,
     "t_stat": 0.97
    },
    "live": {
@@ -282,26 +282,18 @@
  },
  "firing": [
   {
-   "strategy": "turtle_breakout",
-   "side": "SELL",
-   "bars_ago": 1,
-   "sl": 3675.65,
-   "rr": 2.0,
-   "status": "PROVEN"
-  },
-  {
    "strategy": "pdh_pdl_sweep",
    "side": "BUY",
-   "bars_ago": 2,
-   "sl": 3645.64,
+   "bars_ago": 0,
+   "sl": 3644.56,
    "rr": 2.0,
    "status": "WEAK"
   },
   {
-   "strategy": "bb_reversion",
-   "side": "BUY",
-   "bars_ago": 0,
-   "sl": 3626.62,
+   "strategy": "connors_rsi2",
+   "side": "SELL",
+   "bars_ago": 1,
+   "sl": 3684.7,
    "rr": 1.5,
    "status": "WEAK"
   }
