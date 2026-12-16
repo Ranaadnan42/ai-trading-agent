@@ -1,13 +1,13 @@
-# Lessons playbook (updated 2026-12-15 by Groq)
+# Lessons playbook (updated 2026-12-16 by Gemini)
 <!-- all-time: {"trades": 5, "win_rate": 0.0, "profit_factor": 0.0, "net_pnl": -128.15, "avg_r": -1.0, "max_drawdown_pct": 1.28} -->
 
-- If Daily and 4H are both bullish, wait for a 1H EMA20/50 pullback and take a long when a 1H candle closes inside the EMA band with stop‑loss just below the most recent swing low (R≥1.5).
-- If Daily and 4H are both bearish, wait for a 1H EMA20/50 pullback and take a short when a 1H candle closes inside the EMA band with stop‑loss just above the most recent swing high (R≥1.5).
-- Only enter a 15M BOS trade when the break shows at least two consecutive 15M candles closing beyond the broken structure and the price moves at least 0.3% away from the breakout level, otherwise skip.
-- When a 4H CHoCH occurs, look for a 15M retest that respects the new swing high/low; enter on the first 15M candle that closes back inside the new swing with stop‑loss at the opposite swing point.
-- Use a minimum R:R of 1.5 for any 15M entry; if the calculated target is less than 1.5× risk, do not trade.
-- Do not let the “max trades per day” rule block a clear trend‑aligned setup; reset the counter after a stop‑loss is hit and re‑evaluate the HTF bias before skipping.
-- When price approaches a 4H supply/demand zone that aligns with the higher‑timeframe trend, enter on the first 15M candle that closes beyond the zone with stop‑loss just outside the zone edge.
-- If a high‑volume 15M candle breaks a key 1H level in the direction of the 4H trend, take the trade on the candle close; set stop‑loss 0.5× ATR below the breakout level.
-- Avoid 15M entries that look like pure liquidity sweeps (price spikes and returns within two candles); require a sustained move and a closing candle that stays beyond the sweep.
-- After a stop‑loss is hit, wait for a new HTF bias confirmation before re‑entering; do not immediately re‑trade the same setup.
+- IF Daily and 4H trends are aligned, THEN enter on a 1H pullback to the EMA20/50 band when a 1H confirmation candle closes in the trend direction with SL beyond the recent swing point (R >= 1.5).
+- IF 4H trend is strong and price breaks a key 1H resistance/support in trend direction, THEN enter on the 1H candle close with SL set 0.5x ATR beyond the breakout level.
+- IF price retests a 4H supply/demand zone aligned with the Daily bias, THEN enter on the first 15M candle closing away from the zone edge with SL set just outside the zone.
+- IF a 4H CHoCH occurs matching the Daily trend, THEN enter on a 15M retest of the broken structural level when a 15M candle closes in the direction of the new 4H trend.
+- IF price consolidates on 1H within an active 4H trend, THEN enter on the first 15M candle closing outside the consolidation range in the trend direction with SL at the range midpoint.
+- IF evaluating a 15M breakout in an active 4H trend, THEN require a single strong 15M candle close beyond structure rather than waiting for extended percentage moves to avoid missing valid entries.
+- IF calculated reward-to-risk (R:R) to the nearest major 4H opposing zone is below 1.5, THEN skip the entry.
+- IF price produces a liquidity sweep (spike beyond a key high/low returning within two candles), THEN defer entry until a decisive 15M structural close beyond the sweep high/low occurs.
+- IF a stop-loss is hit, THEN pause entries on that specific lower-timeframe pattern until a fresh 1H or 4H structural level is established.
+- IF Daily and 4H bias remain intact, THEN take valid 1H/15M trend-aligned setups regardless of prior trade outcome counts, maintaining fixed risk per trade.
