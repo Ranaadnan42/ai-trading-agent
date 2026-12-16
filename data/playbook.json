@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-12-16 12:27:19.145171+00:00",
+ "computed_at": "2026-12-16 15:07:03.080421+00:00",
  "bars_tested": 5999,
- "from": "2025-12-10 16:00:00+00:00",
+ "from": "2025-12-10 19:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 149,
@@ -38,14 +38,14 @@
    "max_loss_streak": 6,
    "t_stat": 2.05,
    "last_90d": {
-    "trades": 40,
-    "win_rate": 40.0,
-    "profit_factor": 1.25,
-    "avg_r": 0.149,
-    "total_r": 6.0,
+    "trades": 39,
+    "win_rate": 41.0,
+    "profit_factor": 1.3,
+    "avg_r": 0.179,
+    "total_r": 7.0,
     "max_dd_r": 8.1,
     "max_loss_streak": 5,
-    "t_stat": 0.65
+    "t_stat": 0.76
    },
    "live": {
     "trades": 3,
@@ -105,23 +105,23 @@
    "status": "LOSING"
   },
   "pdh_pdl_sweep": {
-   "trades": 98,
-   "win_rate": 36.7,
-   "profit_factor": 1.14,
-   "avg_r": 0.089,
-   "total_r": 8.7,
+   "trades": 99,
+   "win_rate": 36.4,
+   "profit_factor": 1.12,
+   "avg_r": 0.078,
+   "total_r": 7.7,
    "max_dd_r": 12.6,
    "max_loss_streak": 8,
-   "t_stat": 0.61,
+   "t_stat": 0.54,
    "last_90d": {
-    "trades": 28,
-    "win_rate": 32.1,
-    "profit_factor": 0.92,
-    "avg_r": -0.053,
-    "total_r": -1.5,
+    "trades": 29,
+    "win_rate": 31.0,
+    "profit_factor": 0.88,
+    "avg_r": -0.086,
+    "total_r": -2.5,
     "max_dd_r": 10.3,
     "max_loss_streak": 7,
-    "t_stat": -0.2
+    "t_stat": -0.33
    },
    "live": {
     "trades": 0
@@ -180,23 +180,23 @@
    "status": "WEAK"
   },
   "bb_reversion": {
-   "trades": 110,
-   "win_rate": 43.6,
-   "profit_factor": 1.12,
-   "avg_r": 0.069,
-   "total_r": 7.6,
+   "trades": 111,
+   "win_rate": 43.2,
+   "profit_factor": 1.1,
+   "avg_r": 0.059,
+   "total_r": 6.5,
    "max_dd_r": 7.3,
    "max_loss_streak": 6,
-   "t_stat": 0.58,
+   "t_stat": 0.5,
    "last_90d": {
-    "trades": 27,
-    "win_rate": 51.9,
-    "profit_factor": 1.57,
-    "avg_r": 0.281,
-    "total_r": 7.6,
+    "trades": 28,
+    "win_rate": 50.0,
+    "profit_factor": 1.46,
+    "avg_r": 0.234,
+    "total_r": 6.6,
     "max_dd_r": 2.6,
     "max_loss_streak": 2,
-    "t_stat": 1.15
+    "t_stat": 0.97
    },
    "live": {
     "trades": 0
@@ -282,10 +282,18 @@
  },
  "firing": [
   {
+   "strategy": "turtle_breakout",
+   "side": "SELL",
+   "bars_ago": 1,
+   "sl": 3675.65,
+   "rr": 2.0,
+   "status": "PROVEN"
+  },
+  {
    "strategy": "pdh_pdl_sweep",
    "side": "BUY",
    "bars_ago": 2,
-   "sl": 3639.89,
+   "sl": 3645.64,
    "rr": 2.0,
    "status": "WEAK"
   },
@@ -293,7 +301,7 @@
    "strategy": "bb_reversion",
    "side": "BUY",
    "bars_ago": 0,
-   "sl": 3640.34,
+   "sl": 3626.62,
    "rr": 1.5,
    "status": "WEAK"
   }
