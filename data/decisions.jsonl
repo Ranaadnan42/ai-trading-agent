@@ -559,3 +559,4 @@
 {"action": "SKIP", "why": "BLOCKED by news: Core Retail Sales m/m, Retail Sales m/m", "price": 3648.625, "time": "2026-12-16T13:07:03Z"}
 {"action": "SKIP", "why": "BLOCKED by news: Core Retail Sales m/m, Retail Sales m/m", "price": 3643.428, "time": "2026-12-16T14:07:02Z"}
 {"action": "SKIP", "why": "a position is already open", "price": 3625.005, "time": "2026-12-16T16:07:02Z"}
+{"action": "SKIP", "why": "a position is already open", "price": 3626.015, "time": "2026-12-16T17:07:02Z"}
