@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-12-16 23:07:03.401179+00:00",
+ "computed_at": "2026-12-17 00:07:03.416198+00:00",
  "bars_tested": 5999,
- "from": "2025-12-11 03:00:00+00:00",
+ "from": "2025-12-11 04:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 150,
@@ -284,7 +284,7 @@
   {
    "strategy": "pdh_pdl_sweep",
    "side": "BUY",
-   "bars_ago": 0,
+   "bars_ago": 1,
    "sl": 3644.56,
    "rr": 2.0,
    "status": "WEAK"
@@ -292,8 +292,16 @@
   {
    "strategy": "connors_rsi2",
    "side": "SELL",
-   "bars_ago": 1,
+   "bars_ago": 2,
    "sl": 3684.7,
+   "rr": 1.5,
+   "status": "WEAK"
+  },
+  {
+   "strategy": "connors_rsi2",
+   "side": "SELL",
+   "bars_ago": 0,
+   "sl": 3686.07,
    "rr": 1.5,
    "status": "WEAK"
   }
