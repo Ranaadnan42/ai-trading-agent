@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-12-18 03:07:02.688312+00:00",
+ "computed_at": "2026-12-18 04:07:02.355982+00:00",
  "bars_tested": 5999,
- "from": "2025-12-12 07:00:00+00:00",
+ "from": "2025-12-12 08:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 151,
@@ -29,23 +29,23 @@
    "status": "WEAK"
   },
   "turtle_breakout": {
-   "trades": 145,
-   "win_rate": 43.4,
-   "profit_factor": 1.44,
-   "avg_r": 0.248,
-   "total_r": 36.0,
-   "max_dd_r": 8.8,
+   "trades": 146,
+   "win_rate": 43.2,
+   "profit_factor": 1.42,
+   "avg_r": 0.24,
+   "total_r": 35.0,
+   "max_dd_r": 9.8,
    "max_loss_streak": 6,
-   "t_stat": 2.05,
+   "t_stat": 1.99,
    "last_90d": {
-    "trades": 40,
-    "win_rate": 40.0,
-    "profit_factor": 1.25,
-    "avg_r": 0.149,
-    "total_r": 6.0,
-    "max_dd_r": 8.8,
+    "trades": 41,
+    "win_rate": 39.0,
+    "profit_factor": 1.2,
+    "avg_r": 0.121,
+    "total_r": 4.9,
+    "max_dd_r": 9.8,
     "max_loss_streak": 5,
-    "t_stat": 0.65
+    "t_stat": 0.53
    },
    "live": {
     "trades": 4,
@@ -284,7 +284,7 @@
   {
    "strategy": "ema_pullback",
    "side": "SELL",
-   "bars_ago": 0,
+   "bars_ago": 1,
    "sl": 3721.02,
    "rr": 2.0,
    "status": "WEAK"
@@ -292,7 +292,7 @@
   {
    "strategy": "macd_trend",
    "side": "SELL",
-   "bars_ago": 0,
+   "bars_ago": 1,
    "sl": 3704.69,
    "rr": 2.0,
    "status": "WEAK"
