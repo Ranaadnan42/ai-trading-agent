@@ -610,3 +610,4 @@
 {"action": "SKIP", "why": "max trades for today reached", "price": 3656.967, "time": "2026-12-18T23:07:02Z"}
 {"action": "SKIP", "why": "market closed / stale data (3.1h old)", "price": 3656.967, "time": "2026-12-19T00:07:02Z"}
 {"action": "SKIP", "why": "market closed / stale data (8.2h old)", "price": 3656.967, "time": "2026-12-19T05:12:05Z"}
+{"action": "SKIP", "why": "market closed / stale data (9.1h old)", "price": 3656.967, "time": "2026-12-19T06:07:02Z"}
