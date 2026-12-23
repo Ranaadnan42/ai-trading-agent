@@ -685,3 +685,4 @@
 {"action": "SKIP", "why": "max trades for today reached", "price": 3599.049, "time": "2026-12-22T21:11:26Z"}
 {"action": "SKIP", "why": "max trades for today reached", "price": 3599.81, "time": "2026-12-22T22:07:02Z"}
 {"action": "SKIP", "why": "max trades for today reached", "price": 3604.205, "time": "2026-12-22T23:07:01Z"}
+{"action": "SKIP", "why": "a position is already open", "price": 3603.19, "time": "2026-12-23T00:07:01Z"}
