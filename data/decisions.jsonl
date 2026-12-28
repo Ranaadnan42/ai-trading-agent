@@ -809,3 +809,4 @@
 {"action": "SKIP", "why": "a position is already open", "price": 3600.6, "time": "2026-12-28T10:11:25Z"}
 {"action": "SKIP", "why": "a position is already open", "price": 3599.388, "time": "2026-12-28T11:07:02Z"}
 {"action": "SKIP", "why": "a position is already open", "price": 3599.754, "time": "2026-12-28T12:07:02Z"}
+{"action": "SKIP", "why": "a position is already open", "price": 3589.536, "time": "2026-12-28T13:07:02Z"}
