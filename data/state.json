@@ -2,5 +2,16 @@
   "paper_balance": 10000.0,
   "open": [],
   "next_id": 1,
-  "live_open": {}
+  "live_open": {
+    "3152207585": {
+      "id": "3152207585",
+      "side": "SELL",
+      "lots": 0.01,
+      "sl": 3559.0,
+      "tp": 3510.0,
+      "initial_sl": 3559.0,
+      "entry": 3540.884,
+      "open_time": "2026-12-29T21:14:39Z"
+    }
+  }
 }
