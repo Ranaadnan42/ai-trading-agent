@@ -1,7 +1,7 @@
 {
- "computed_at": "2026-12-30 09:07:02.567288+00:00",
+ "computed_at": "2026-12-30 14:07:02.533233+00:00",
  "bars_tested": 5999,
- "from": "2025-12-23 10:00:00+00:00",
+ "from": "2025-12-23 15:00:00+00:00",
  "strategies": {
   "ema_pullback": {
    "trades": 149,
@@ -29,23 +29,23 @@
    "status": "WEAK"
   },
   "turtle_breakout": {
-   "trades": 147,
-   "win_rate": 42.2,
-   "profit_factor": 1.37,
-   "avg_r": 0.211,
-   "total_r": 31.0,
+   "trades": 148,
+   "win_rate": 42.6,
+   "profit_factor": 1.39,
+   "avg_r": 0.223,
+   "total_r": 32.9,
    "max_dd_r": 11.8,
    "max_loss_streak": 6,
-   "t_stat": 1.76,
+   "t_stat": 1.86,
    "last_90d": {
-    "trades": 41,
-    "win_rate": 36.6,
-    "profit_factor": 1.07,
-    "avg_r": 0.047,
-    "total_r": 1.9,
+    "trades": 42,
+    "win_rate": 38.1,
+    "profit_factor": 1.15,
+    "avg_r": 0.094,
+    "total_r": 3.9,
     "max_dd_r": 11.8,
     "max_loss_streak": 5,
-    "t_stat": 0.21
+    "t_stat": 0.42
    },
    "live": {
     "trades": 4,
@@ -105,23 +105,23 @@
    "status": "LOSING"
   },
   "pdh_pdl_sweep": {
-   "trades": 102,
-   "win_rate": 35.3,
-   "profit_factor": 1.07,
-   "avg_r": 0.046,
-   "total_r": 4.7,
-   "max_dd_r": 13.7,
+   "trades": 103,
+   "win_rate": 35.0,
+   "profit_factor": 1.05,
+   "avg_r": 0.036,
+   "total_r": 3.7,
+   "max_dd_r": 14.7,
    "max_loss_streak": 8,
-   "t_stat": 0.32,
+   "t_stat": 0.25,
    "last_90d": {
-    "trades": 26,
-    "win_rate": 23.1,
-    "profit_factor": 0.58,
-    "avg_r": -0.325,
-    "total_r": -8.5,
-    "max_dd_r": 11.4,
+    "trades": 27,
+    "win_rate": 22.2,
+    "profit_factor": 0.56,
+    "avg_r": -0.351,
+    "total_r": -9.5,
+    "max_dd_r": 12.4,
     "max_loss_streak": 7,
-    "t_stat": -1.29
+    "t_stat": -1.43
    },
    "live": {
     "trades": 0
@@ -282,27 +282,19 @@
  },
  "firing": [
   {
-   "strategy": "ema_pullback",
+   "strategy": "turtle_breakout",
    "side": "SELL",
    "bars_ago": 1,
-   "sl": 3578.86,
+   "sl": 3551.62,
    "rr": 2.0,
    "status": "WEAK"
   },
   {
-   "strategy": "ema_pullback",
+   "strategy": "bb_squeeze_break",
    "side": "SELL",
-   "bars_ago": 0,
-   "sl": 3578.98,
+   "bars_ago": 1,
+   "sl": 3555.03,
    "rr": 2.0,
-   "status": "WEAK"
-  },
-  {
-   "strategy": "connors_rsi2",
-   "side": "SELL",
-   "bars_ago": 2,
-   "sl": 3584.85,
-   "rr": 1.5,
    "status": "WEAK"
   }
  ]
