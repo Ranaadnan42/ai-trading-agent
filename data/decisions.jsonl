@@ -921,3 +921,4 @@
 {"action": "SKIP", "why": "market closed / stale data (22.2h old)", "price": 3577.028, "time": "2027-01-01T19:10:56Z"}
 {"action": "SKIP", "why": "market closed / stale data (23.1h old)", "price": 3577.028, "time": "2027-01-01T20:07:01Z"}
 {"action": "SKIP", "why": "market closed / stale data (24.1h old)", "price": 3577.028, "time": "2027-01-01T21:07:01Z"}
+{"action": "SKIP", "why": "market closed / stale data (25.1h old)", "price": 3577.028, "time": "2027-01-01T22:07:01Z"}
