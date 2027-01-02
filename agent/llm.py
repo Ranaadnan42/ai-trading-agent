@@ -9,6 +9,11 @@ import requests
 
 TIMEOUT = 90
 
+def _hide(e):
+    """Error text without the API key (Gemini puts it in the URL)."""
+    return re.sub(r"key=[^&\s]+", "key=***", str(e))
+
+
 # Committee members. A member without its key is skipped automatically.
 COMMITTEE = [
     {"name": "Gemini", "provider": "gemini", "model": os.getenv("GEMINI_MODEL", "gemini-3.5-flash")},
@@ -144,7 +149,7 @@ def ask(member, system, user, retries=2):
                     raise RuntimeError(f"no valid JSON: {txt[:120]}")
                 return js, f"[{model}] {txt}"
             except Exception as e:
-                last_err = f"[{model}] {type(e).__name__}: {re.sub(r'key=[^&\s]+', 'key=***', str(e))[:450]}"
+                last_err = f"[{model}] {type(e).__name__}: {_hide(e)[:450]}"
                 print("AI error", member["name"], last_err)
                 if "429" in str(e) or "503" in str(e):
                     time.sleep(20 * (attempt + 1))   # rate limit / overload: wait properly before retry
@@ -186,7 +191,7 @@ def _ask_fast(m, system, user):
             return js, f"[{mod}] {txt}"
         except Exception as e:
             # never log the URL: for Gemini it contains the API key
-            err = f"[{mod}] {type(e).__name__}: {re.sub(r'key=[^&\s]+', 'key=***', str(e))[:300]}"
+            err = f"[{mod}] {type(e).__name__}: {_hide(e)[:300]}"
             if p == "gemini" and n == 0:
                 time.sleep(3)
     return None, err
