@@ -127,7 +127,11 @@ jobs:
         # LOOP_HOURS (repo variable): 0 = one cycle per run (default).
         # e.g. 5 = keep MT5 open and decide every hour for 5 hours, then hand over to the next run.
         run: |
-          if [ "$DRY_RUN" = "1" ]; then python -m agent.run; exit $?; fi
+          if [ "$DRY_RUN" = "1" ]; then
+            python -m agent.run
+            python -c "from agent import news; print('HEADLINES:', news.market_research()[:700]); print('STRATEGIES:', news.strategy_research()[:700])"
+            exit $?
+          fi
           end=$(( $(date +%s) + LOOP_HOURS * 3600 ))
           rc=0
           while :; do
