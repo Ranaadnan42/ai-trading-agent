@@ -175,6 +175,7 @@ def _ask_fast(m, system, user):
         tries = [model]
     else:
         tries = _openrouter_free_models()[:3] if model == "auto-free" else [model]
+    t0 = time.time()
     for n, mod in enumerate(tries):
         try:
             if p == "gemini":
@@ -193,6 +194,8 @@ def _ask_fast(m, system, user):
             # never log the URL: for Gemini it contains the API key
             err = f"[{mod}] {type(e).__name__}: {_hide(e)[:300]}"
             if p == "gemini" and n == 0:
+                if time.time() - t0 > 12:            # was slow, a second try would miss the deadline
+                    break
                 time.sleep(3)
     return None, err
 

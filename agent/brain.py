@@ -73,7 +73,7 @@ def build_context(mkt, account, positions, news_text, lessons, recent, playbook_
         "RECENT CLOSED TRADES: " + (js(recent) if recent else "none yet"),
         "LESSONS LEARNED:\n" + lessons,
         "STRATEGIES LEARNED FROM THE WEB (not yet proven by your own trades - use one only WITH the 4H/Daily trend "
-        "and write its name in \"setup\" so the nightly review can judge it):\n" + news.web_strategies()[:1000],
+        "and write its name in \"setup\" so the nightly review can judge it):\n" + news.web_strategies()[:700],
         ("LEARN MODE (demo account): the owner wants the agent to trade more and learn from every trade. "
          "A PROVEN playbook strategy is NOT required now - if the top-down read (trend, zone, liquidity, trigger) "
          "gives a reasonable trade WITH the 4H/Daily trend and a sane SL/TP, take it instead of waiting for perfection."

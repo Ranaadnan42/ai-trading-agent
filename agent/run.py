@@ -42,15 +42,15 @@ def market_snapshot(broker):
     m15 = _tf(broker, "15m")
     snap = {
         "bid": p["bid"], "ask": p["ask"], "time": str(p["time"]),
-        "d1": _with_structure(summarize(d1, "1D", last_n=5), d1, k=2),
-        "h4": _with_structure(summarize(h4, "4H", last_n=8), h4),
-        "h1": _with_structure(summarize(h1, "1H"), h1),
+        "d1": _with_structure(summarize(d1, "1D", last_n=4), d1, k=2),
+        "h4": _with_structure(summarize(h4, "4H", last_n=5), h4),
+        "h1": _with_structure(summarize(h1, "1H", last_n=8), h1),
         "key_levels": structure.session_levels(h1),
         "atr": float(atr(h1).iloc[-1]),
         "last_bar": h1.index[-1],
     }
     if m15 is not None and len(m15) >= 100:
-        snap["m15"] = _with_structure(summarize(m15, "15M", last_n=8), m15, k=2)
+        snap["m15"] = _with_structure(summarize(m15, "15M", last_n=6), m15, k=2)
     return snap
 
 
@@ -214,7 +214,7 @@ def main():
         print(pb_text)
 
         recent = [{k: t.get(k) for k in ("side", "pnl", "r", "exit_reason", "setup", "lesson")}
-                  for t in memory.closed_trades()[-5:]]
+                  for t in memory.closed_trades()[-3:]]
         news_text = news_text + "\nMARKET RESEARCH (web, today): " + news.market_research()
         ctx = brain.build_context(mkt, acct, positions, news_text, memory.lessons(), recent, pb_text,
                                   trades_today=len(memory.trades_opened_on(today)), allowed=allowed)

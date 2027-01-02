@@ -128,8 +128,9 @@ jobs:
         # e.g. 5 = keep MT5 open and decide every hour for 5 hours, then hand over to the next run.
         run: |
           if [ "$DRY_RUN" = "1" ]; then
+            python -c "from agent import news; print('STRATEGIES:', news.strategy_research()[:300]); print('HEADLINES:', news.market_research()[:600])"
+            sleep 61   # let the free per-minute token limits reset
             python -m agent.run
-            python -c "from agent import news; print('HEADLINES:', news.market_research()[:700]); print('STRATEGIES:', news.strategy_research()[:700])"
             exit $?
           fi
           end=$(( $(date +%s) + LOOP_HOURS * 3600 ))

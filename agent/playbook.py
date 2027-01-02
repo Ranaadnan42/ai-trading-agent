@@ -274,6 +274,9 @@ def for_prompt(rep):
         if not st["trades"]:
             lines.append(f"- {NAMES[name]}: no trades")
             continue
+        if st["status"] in ("LOSING", "BLOCKED"):
+            lines.append(f"- [{st['status']}] {NAMES[name]}: do not trade")
+            continue
         s90 = st["last_90d"]
         lines.append(f"- [{st['status']}] {NAMES[name]}: {st['trades']} trades, win {st['win_rate']}%, PF {st['profit_factor']}, "
                      f"avg {st['avg_r']}R, last90d avg {s90.get('avg_r', '-')}R ({s90.get('trades', 0)} tr), "
