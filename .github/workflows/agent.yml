@@ -2,7 +2,7 @@ name: Trading Agent (hourly)
 
 on:
   schedule:
-    - cron: "7 * * * 0-5"   # every hour, Sun-Fri (gold market hours)
+    - cron: "2 * * * 0-5"   # every hour, Sun-Fri (gold market hours)
   workflow_dispatch:
     inputs:
       mode:
@@ -12,9 +12,13 @@ on:
         description: "Open and close a 0.01 lot demo trade to test execution"
         type: boolean
         default: false
+      dryrun:
+        description: "Test: full AI decision on live data, never places a trade or saves memory"
+        type: boolean
+        default: false
 
 concurrency:
-  group: trading-agent
+  group: ${{ inputs.dryrun && 'trading-agent-dry' || 'trading-agent' }}
   cancel-in-progress: false
 
 permissions:
@@ -33,6 +37,8 @@ jobs:
       LOOP_HOURS: ${{ vars.LOOP_HOURS || (github.event.repository.private && '0' || '5') }}
       MODE: ${{ inputs.mode || vars.AGENT_MODE || 'mt5' }}
       SYMBOL: ${{ vars.SYMBOL || 'XAUUSD' }}
+      PYTHONUTF8: '1'          # Windows default (cp1252) crashed on emoji
+      DRY_RUN: ${{ inputs.dryrun && '1' || '0' }}
       LEARN_MODE: ${{ vars.LEARN_MODE || '1' }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -121,21 +127,28 @@ jobs:
         # LOOP_HOURS (repo variable): 0 = one cycle per run (default).
         # e.g. 5 = keep MT5 open and decide every hour for 5 hours, then hand over to the next run.
         run: |
+          if [ "$DRY_RUN" = "1" ]; then python -m agent.run; exit $?; fi
           end=$(( $(date +%s) + LOOP_HOURS * 3600 ))
           rc=0
           while :; do
             python -m agent.run && rc=0 || rc=1
             bash .github/save_memory.sh
-            next=$(( ( $(date +%s) / 3600 + 1 ) * 3600 + 420 ))   # next hh:07 UTC
+            next=$(( ( $(date +%s) / 3600 + 1 ) * 3600 + 45 ))   # right after the 1H candle closes
             [ "$next" -lt "$end" ] || break
-            sleep $(( next - $(date +%s) ))
+            # between decisions: every 2 min book closed trades and move the stop to breakeven
+            while [ $(( next - $(date +%s) )) -gt 150 ]; do
+              sleep 120
+              python -m agent.run manage || true
+              bash .github/save_memory.sh
+            done
+            left=$(( next - $(date +%s) )); [ "$left" -gt 0 ] && sleep "$left"
           done
           exit $rc
       - name: Save memory (journal, lessons, state)
-        if: always()
+        if: always() && env.DRY_RUN != '1'
         run: bash .github/save_memory.sh
       - name: Hand over to the next run (loop mode)
-        if: always() && env.LOOP_HOURS != '0'
+        if: always() && env.LOOP_HOURS != '0' && env.DRY_RUN != '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

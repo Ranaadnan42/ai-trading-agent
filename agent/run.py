@@ -7,6 +7,7 @@
 """
 import json
 import sys
+import time
 
 import pandas as pd
 
@@ -89,37 +90,115 @@ def manage_open(broker, positions, mkt):
             notify.send(f"🔒 {config.SYMBOL} {p['side']} +1R reached, stop moved to breakeven ({new_sl}).")
 
 
+def trend_side(mkt):
+    """The only side the 4H + Daily trend (EMA50) allows, or None when they disagree."""
+    h4, d1 = mkt["h4"], mkt["d1"]
+    if h4["close"] > h4["ema50"] and d1["close"] > d1["ema50"]:
+        return "BUY"
+    if h4["close"] < h4["ema50"] and d1["close"] < d1["ema50"]:
+        return "SELL"
+    return None
+
+
+def cooldown(side):
+    """Hours since the last stop-loss in this direction, if still inside the cooldown. Else None."""
+    for t in reversed(memory.closed_trades()):
+        age = (memory.now() - pd.Timestamp(t["time"])).total_seconds() / 3600
+        if age >= config.COOLDOWN_AFTER_SL_H:
+            return None
+        if t["side"] == side and t.get("exit_reason") == "SL" and t.get("pnl", 0) < 0:
+            return age
+    return None
+
+
+def fresh_entry(broker, side, sl, tp, atr_):
+    """Check the levels on the price of THIS moment, not the one the AIs looked at.
+    If price ran away, wait a few minutes for it to come back. Returns (price, (sl, tp)) or (price, reason)."""
+    end = time.time() + (config.ENTRY_WAIT_SEC if broker.name == "mt5" and not config.DRY_RUN else 0)
+    while True:
+        p = broker.price()
+        entry = p["ask"] if side == "BUY" else p["bid"]
+        if (entry <= sl or entry >= tp) if side == "BUY" else (entry >= sl or entry <= tp):
+            return entry, "price already passed the stop or target"
+        lv = risk.check_levels(side, entry, sl, tp, atr_)
+        if p["ask"] - p["bid"] > config.MAX_SPREAD:
+            lv = f"spread too wide ({p['ask'] - p['bid']:.2f})"
+        if not isinstance(lv, str) or time.time() >= end:
+            return entry, lv
+        time.sleep(2)
+
+
+def manage_only():
+    """Fast pass between the hourly decisions: book closed trades and protect the open one. No trade decisions."""
+    state = memory.load_state()
+    if not (state.get("live_open") or state.get("open")):
+        return
+    broker = get_broker(state)
+    try:
+        handle_closed(broker, {e["id"]: e for e in memory.journal() if e.get("event") == "open"})
+        positions = broker.positions()
+        if positions:
+            manage_open(broker, positions, broker.price())
+    finally:
+        memory.save_state(state)
+        broker.close()
+
+
 def main():
+    started = time.time()
     state = memory.load_state()
     broker = get_broker(state)
     today = memory.iso()[:10]
     try:
         opens_by_id = {e["id"]: e for e in memory.journal() if e.get("event") == "open"}
-        handle_closed(broker, opens_by_id)
+        if not config.DRY_RUN:
+            handle_closed(broker, opens_by_id)
 
         mkt = market_snapshot(broker)
         positions = broker.positions()
-        manage_open(broker, positions, mkt)
-        positions = broker.positions()
+        if not config.DRY_RUN:
+            manage_open(broker, positions, mkt)
+            positions = broker.positions()
         acct = broker.account()
 
         def skip(why):
+            if config.DRY_RUN:
+                print("DRY RUN, would skip:", why)
+                return
             memory.log_decision({"action": "SKIP", "why": why, "price": mkt["bid"]})
             print("SKIP:", why)
 
         age_h = (pd.Timestamp.now(tz="UTC") - mkt["last_bar"]).total_seconds() / 3600
         if age_h > 3:
-            return skip(f"market closed / stale data ({age_h:.1f}h old)")
+            skip(f"market closed / stale data ({age_h:.1f}h old)")
+            if not config.DRY_RUN:
+                return
         guard = risk.daily_guard(acct["balance"], acct["equity"], memory.realized_pnl_on(today),
                                  len(memory.trades_opened_on(today)), len(positions))
         if guard:
-            return skip(guard)
+            skip(guard)
+            if not config.DRY_RUN:
+                return
         spread = mkt["ask"] - mkt["bid"]
         if spread > config.MAX_SPREAD:
-            return skip(f"spread too wide ({spread:.2f})")
+            skip(f"spread too wide ({spread:.2f})")
+            if not config.DRY_RUN:
+                return
         blocked, news_text = news.news_status()
         if blocked:
-            return skip(news_text)
+            skip(news_text)
+            if not config.DRY_RUN:
+                return
+        allowed = trend_side(mkt) if config.TREND_FILTER else None
+        if config.TREND_FILTER and not allowed:
+            skip("4H and Daily trend disagree - no clear side")
+            if not config.DRY_RUN:
+                return
+        cd = cooldown(allowed) if allowed else None
+        if cd is not None:
+            skip(f"{allowed} was stopped out {cd:.1f}h ago - waiting {config.COOLDOWN_AFTER_SL_H}h before the same direction")
+            if not config.DRY_RUN:
+                return
         if len(llm.available_members()) < config.MIN_AGREE:
             return skip("not enough AI keys configured")
 
@@ -138,25 +217,27 @@ def main():
                   for t in memory.closed_trades()[-5:]]
         news_text = news_text + "\nMARKET RESEARCH (web, today): " + news.market_research()
         ctx = brain.build_context(mkt, acct, positions, news_text, memory.lessons(), recent, pb_text,
-                                  trades_today=len(memory.trades_opened_on(today)))
-        d = brain.committee_decide(ctx, mkt)
+                                  trades_today=len(memory.trades_opened_on(today)), allowed=allowed)
+        print(f"context {len(brain.SYSTEM) + len(ctx)} chars, prepared in {time.time() - started:.0f}s")
+        d = brain.committee_decide(ctx, mkt, allowed)
         log = {"action": d["action"], "price": mkt["bid"],
                "votes": [{"member": v["member"], "action": v["action"],
                           "reason": (v.get("said") or {}).get("reason") or v.get("raw", "")[:150]} for v in d["votes"]]}
 
         if d["action"] in ("BUY", "SELL"):
             side = d["action"]
-            entry = mkt["ask"] if side == "BUY" else mkt["bid"]
-            lv = risk.check_levels(side, entry, d["sl"], d["tp"], mkt["atr"])
             confirm = playbook.confirming(pb, side) if pb else []
-            log["playbook"] = confirm
-            h4, d1 = mkt["h4"], mkt["d1"]
-            up = h4["close"] > h4["ema50"] and d1["close"] > d1["ema50"]
-            down = h4["close"] < h4["ema50"] and d1["close"] < d1["ema50"]
-            if config.TREND_FILTER and not ((side == "BUY" and up) or (side == "SELL" and down)):
-                # all 3 losses were SELLs while gold was turning up: AI read the trend late. Code now decides the trend.
-                log.update(action="REJECTED", why=f"{side} against 4H/Daily trend (4H {h4['close']} vs EMA50 {h4['ema50']}, "
-                                                  f"D1 {d1['close']} vs EMA50 {d1['ema50']})")
+            support = playbook.supporting(pb, side) if pb else []
+            log["playbook"] = support
+            entry, lv = fresh_entry(broker, side, d["sl"], d["tp"], mkt["atr"])
+            seen = mkt["ask"] if side == "BUY" else mkt["bid"]
+            log.update(price_seen=seen, price_now=entry, seconds=round(time.time() - started))
+            if not config.TREND_FILTER and cooldown(side) is not None:
+                log.update(action="REJECTED", why=f"{side} was stopped out less than {config.COOLDOWN_AFTER_SL_H}h ago")
+            elif pb and playbook.blocked(pb, d.get("setup")):
+                log.update(action="REJECTED", why=f"strategy is blocked, it keeps losing live: {d.get('setup')}")
+            elif pb and d["agree"] < config.MIN_AGREE and not support:
+                log.update(action="REJECTED", why=f"only 1 AI wants {side} and no good strategy is firing with it")
             elif config.PLAYBOOK_GATE and not config.LEARN_MODE and pb and playbook.any_proven(pb) and not confirm:
                 log.update(action="REJECTED", why=f"no PROVEN playbook strategy confirms {side} on the last 1H bars")
             elif isinstance(lv, str):
@@ -167,22 +248,28 @@ def main():
                 lots, risk_usd = risk.lot_size(acct["balance"], entry, sl, *limits)
                 if lots <= 0:
                     log.update(action="REJECTED", why="lot size too small for risk limit")
+                elif config.DRY_RUN:
+                    log.update(why=f"DRY RUN - would open {lots} lots, SL {sl}, TP {tp}, risk {risk_usd}$")
                 else:
                     pos = broker.open(side, lots, sl, tp, comment=f"ai {d.get('setup', '')}")
                     memory.log_trade({"event": "open", "id": pos["id"], "side": side, "entry": pos["entry"],
                                       "sl": sl, "tp": tp, "lots": lots, "risk_usd": risk_usd,
                                       "confidence": round(d["confidence"]), "setup": d.get("setup"),
-                                      "reason": d["reason"], "mode": broker.name, "playbook": confirm})
+                                      "reason": d["reason"], "mode": broker.name, "playbook": support,
+                                      "price_seen": seen, "agree": d["agree"]})
                     notify.send(f"📈 {config.SYMBOL} {side} {lots} lots @ {pos['entry']:.2f}\n"
                                 f"SL {sl} | TP {tp} | risk {risk_usd}$ ({config.RISK_PCT}%)\n"
-                                f"Mode: {broker.name}\nPlaybook: {', '.join(playbook.NAMES[c] for c in confirm) or '-'}\n"
+                                f"Mode: {broker.name}\nPlaybook: {', '.join(playbook.NAMES[c] for c in support) or '-'}\n"
                                 f"Why: {d['reason'][:600]}")
-        memory.log_decision(log)
+        if not config.DRY_RUN:
+            memory.log_decision(log)
+        print(f"cycle took {time.time() - started:.0f}s")
         print(json.dumps(log, indent=1, default=str))
     finally:
-        memory.save_state(state)
+        if not config.DRY_RUN:
+            memory.save_state(state)
         broker.close()
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(manage_only() if "manage" in sys.argv[1:] else main())

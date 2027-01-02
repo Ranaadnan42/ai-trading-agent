@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import threading
 import time
 
 import requests
@@ -40,30 +41,34 @@ def available_members():
     return members
 
 
-def _gemini(model, system, user):
+def _gemini(model, system, user, timeout=TIMEOUT):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     body = {
         "systemInstruction": {"parts": [{"text": system}]},
         "contents": [{"role": "user", "parts": [{"text": user}]}],
         "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
     }
-    r = requests.post(url, params={"key": os.environ["GEMINI_API_KEY"]}, json=body, timeout=TIMEOUT)
+    r = requests.post(url, params={"key": os.environ["GEMINI_API_KEY"]}, json=body, timeout=timeout)
     r.raise_for_status()
     return r.json()["candidates"][0]["content"]["parts"][0]["text"]
 
 
-def _openai_style(url, key, model, system, user, extra_headers=None):
+def _openai_style(url, key, model, system, user, extra_headers=None, max_tokens=3000, timeout=TIMEOUT):
     headers = {"Authorization": f"Bearer {key}", **(extra_headers or {})}
     # max_tokens matters: without it Groq reserves the model maximum and answers 429 "request too large"
     # 900 was too small: reasoning models (gpt-oss, free OpenRouter ones) spent it all on thinking and
     # returned empty/cut JSON (~70% of committee votes were ERROR). More room + low reasoning effort.
-    body = {"model": model, "temperature": 0.2, "max_tokens": 3000,
+    body = {"model": model, "temperature": 0.2, "max_tokens": max_tokens,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
     if "gpt-oss" in model:
         body["reasoning_effort"] = "low"
+    elif max_tokens < 1000 and "qwen" in model:
+        body["reasoning_effort"] = "none"            # free tier allows only 1000 output tokens/min
     if "openrouter.ai" in url:
         body["reasoning"] = {"effort": "low", "exclude": True}
-    r = requests.post(url, headers=headers, json=body, timeout=TIMEOUT)
+    r = requests.post(url, headers=headers, json=body, timeout=timeout)
+    if r.status_code == 400 and body.pop("reasoning_effort", None):
+        r = requests.post(url, headers=headers, json=body, timeout=timeout)
     if r.status_code >= 400:
         raise RuntimeError(f"HTTP {r.status_code}: {r.text[:200]} ... {r.text[200:420]}")
     txt = r.json()["choices"][0]["message"].get("content")
@@ -139,13 +144,85 @@ def ask(member, system, user, retries=2):
                     raise RuntimeError(f"no valid JSON: {txt[:120]}")
                 return js, f"[{model}] {txt}"
             except Exception as e:
-                last_err = f"[{model}] {type(e).__name__}: {str(e)[:450]}"
+                last_err = f"[{model}] {type(e).__name__}: {re.sub(r'key=[^&\s]+', 'key=***', str(e))[:450]}"
                 print("AI error", member["name"], last_err)
                 if "429" in str(e) or "503" in str(e):
                     time.sleep(20 * (attempt + 1))   # rate limit / overload: wait properly before retry
                 else:
                     time.sleep(3 * (attempt + 1))
     return None, last_err
+
+
+def _ask_fast(m, system, user):
+    """One seat, its own model, no long waits. Free-tier limits: Groq 8000 tokens/min per model INCLUDING
+    max_tokens, Qwen 1000 output tokens/min - that is why votes used to fail with 413/429."""
+    p, model, err = m["provider"], m["model"], ""
+    if p == "gemini":
+        tries = [model, model]
+    elif p == "groq":
+        live = _groq_live_models(model)
+        if live and model not in live:               # model retired -> a live one no other seat is using
+            used = {x["model"] for x in COMMITTEE + BACKUPS}
+            live = [x for x in live if x not in used and "allam" not in x]
+            if not live:
+                return None, f"[{model}] not available any more"
+            model = live[0]
+        tries = [model]
+    else:
+        tries = _openrouter_free_models()[:3] if model == "auto-free" else [model]
+    for n, mod in enumerate(tries):
+        try:
+            if p == "gemini":
+                txt = _gemini(mod, system, user, timeout=45)
+            elif p == "groq":
+                txt = _openai_style("https://api.groq.com/openai/v1/chat/completions", os.environ["GROQ_API_KEY"],
+                                    mod, system, user, max_tokens=900 if "qwen" in mod else 1500, timeout=40)
+            else:
+                txt = _openai_style("https://openrouter.ai/api/v1/chat/completions", os.environ["OPENROUTER_API_KEY"],
+                                    mod, system, user, {"X-Title": "AI Trading Agent"}, timeout=25)
+            js = parse_json(txt)
+            if js is None:
+                raise RuntimeError(f"no valid JSON: {txt[:120]}")
+            return js, f"[{mod}] {txt}"
+        except Exception as e:
+            # never log the URL: for Gemini it contains the API key
+            err = f"[{mod}] {type(e).__name__}: {re.sub(r'key=[^&\s]+', 'key=***', str(e))[:300]}"
+            if p == "gemini" and n == 0:
+                time.sleep(3)
+    return None, err
+
+
+def ask_all(system, user, want=3, deadline=60):
+    """Ask every AI at the same time. Returns [(member, json|None, raw)] - up to `want` answers, best AIs first."""
+    seats = [m for m in COMMITTEE + BACKUPS if has_key(m)]
+    main = {m["name"] for m in COMMITTEE}
+    res, t0 = {}, time.time()
+
+    def work(m):
+        try:
+            res[m["name"]] = _ask_fast(m, system, user)
+        except Exception as e:
+            res[m["name"]] = (None, f"{type(e).__name__}: {str(e)[:200]}")
+        print(f"AI {m['name']}: {'ok' if res[m['name']][0] else 'FAILED ' + res[m['name']][1]} ({time.time() - t0:.1f}s)")
+
+    if any(m["provider"] == "groq" for m in seats):
+        _groq_live_models("")                        # fill the cache once, before the threads start
+    for m in seats:
+        threading.Thread(target=work, args=(m,), daemon=True).start()
+    while time.time() - t0 < deadline and len(res) < len(seats):
+        good = [n for n, r in dict(res).items() if r[0]]
+        if len(good) >= want and all(m["name"] in res for m in seats if m["name"] in main):
+            break
+        time.sleep(0.2)
+    snap = dict(res)
+    out, got = [], 0
+    for m in seats:
+        js, raw = snap.get(m["name"], (None, "too slow"))
+        if js and got >= want:
+            continue
+        got += bool(js)
+        out.append((m, js, raw))
+    return out
 
 
 def ask_text(system, user):

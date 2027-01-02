@@ -39,6 +39,11 @@ MAX_SPREAD = _f("MAX_SPREAD", 0.6)                # skip if gold spread is wider
 PLAYBOOK_GATE = _f("PLAYBOOK_GATE", 1) > 0           # trade only when a PROVEN backtested strategy confirms
 BREAKEVEN_AT_R = 1.0                              # move SL to entry after +1R
 NEWS_BLOCK_MINUTES = 45                           # no new trades +-45 min of high-impact USD news
+COOLDOWN_AFTER_SL_H = 4                           # no same-direction re-entry for 4h after a stop: those were 0 wins / 5
+AI_DEADLINE_SEC = 60                              # all AIs are asked at once; decide with whoever answered by then
+ENTRY_WAIT_SEC = 240                              # price ran away while AIs were thinking -> wait this long for a fair entry
+BLOCK_MIN_TRADES, BLOCK_TOTAL_R, BLOCK_WINDOW_DAYS = 5, -2.0, 60   # a strategy losing live is blocked (auto re-test later)
+DRY_RUN = _f("DRY_RUN", 0) > 0                    # test only: think for real, never send an order or save memory
 PAPER_START_BALANCE = 10_000.0
 PAPER_SPREAD = 0.30
 

@@ -38,13 +38,16 @@ Rules you must respect:
   use its stop as a guide (still buffered beyond structure). Learn from the table which styles work on gold right now
   (e.g. if breakouts are PROVEN and reversions LOSING, favour trend/breakout setups). When the table has PROVEN
   strategies, a trade none of them confirms is rejected by the system, so HOLD instead. Name the strategy in "setup".
+- A strategy marked BLOCKED or LOSING loses money: never trade it.
+- If you are the only member voting for a trade, it is taken only when a non-losing strategy is FIRING NOW in that direction.
 - Use the LESSONS learned from the agent's own past trades as guidance, not as reasons to never trade.
 Answer ONLY with JSON:
 {{"action": "BUY|SELL|HOLD", "confidence": 0-100, "sl": price, "tp": price, "reason": "max 70 words: HTF bias, zone/level, liquidity, Bollinger, LTF trigger", "setup": "short name of the setup"}}
 For HOLD, sl and tp can be null."""
 
 
-def build_context(mkt, account, positions, news_text, lessons, recent, playbook_text="not available", trades_today=0):
+def build_context(mkt, account, positions, news_text, lessons, recent, playbook_text="not available", trades_today=0, allowed=None):
+    js = lambda x: json.dumps(x, separators=(",", ":"), default=str)   # compact: free AIs have small token limits
     hour = int(str(mkt["time"])[11:13]) if len(str(mkt["time"])) > 13 else 12
     left = max(config.DAILY_TRADE_TARGET - trades_today, 0)
     target = (f"DAILY TARGET (owner): {config.DAILY_TRADE_TARGET} trades per day. Done today: {trades_today}. "
@@ -58,17 +61,19 @@ def build_context(mkt, account, positions, news_text, lessons, recent, playbook_
         f"SIZING LIMIT: small account - the stop-loss can be at most "
         f"{account['balance'] * max(config.RISK_PCT, config.MIN_LOT_MAX_RISK_PCT) / 100 / (0.01 * config.CONTRACT_SIZE):.1f} "
         f"points from entry (and at least {config.MIN_SL_ATR * mkt['atr']:.1f}). Pick an entry/structure where that fits, else HOLD.",
+        (f"ALLOWED SIDE: {allowed} only (4H and Daily trend agree). Any other direction is rejected - answer {allowed} or HOLD."
+         if allowed else ""),
         f"NEWS: {news_text}",
-        "MARKET DAILY: " + json.dumps(mkt["d1"]),
-        "MARKET 4H: " + json.dumps(mkt["h4"]),
-        "MARKET 1H: " + json.dumps(mkt["h1"]),
-        "MARKET 15M (entry timing): " + (json.dumps(mkt["m15"]) if mkt.get("m15") else "not available - time entry on 1H"),
-        "KEY LIQUIDITY LEVELS: " + json.dumps(mkt.get("key_levels", {})),
+        "MARKET DAILY: " + js(mkt["d1"]),
+        "MARKET 4H: " + js(mkt["h4"]),
+        "MARKET 1H: " + js(mkt["h1"]),
+        "MARKET 15M (entry timing): " + (js(mkt["m15"]) if mkt.get("m15") else "not available - time entry on 1H"),
+        "KEY LIQUIDITY LEVELS: " + js(mkt.get("key_levels", {})),
         "STRATEGY PLAYBOOK (world-known strategies, backtested on this exact broker data):\n" + playbook_text,
-        "RECENT CLOSED TRADES: " + (json.dumps(recent) if recent else "none yet"),
+        "RECENT CLOSED TRADES: " + (js(recent) if recent else "none yet"),
         "LESSONS LEARNED:\n" + lessons,
         "STRATEGIES LEARNED FROM THE WEB (not yet proven by your own trades - use one only WITH the 4H/Daily trend "
-        "and write its name in \"setup\" so the nightly review can judge it):\n" + news.web_strategies(),
+        "and write its name in \"setup\" so the nightly review can judge it):\n" + news.web_strategies()[:1000],
         ("LEARN MODE (demo account): the owner wants the agent to trade more and learn from every trade. "
          "A PROVEN playbook strategy is NOT required now - if the top-down read (trend, zone, liquidity, trigger) "
          "gives a reasonable trade WITH the 4H/Daily trend and a sane SL/TP, take it instead of waiting for perfection."
@@ -94,21 +99,16 @@ def _valid(v, price):
     return "HOLD"
 
 
-def committee_decide(context, mkt, ask=llm.ask):
-    members = llm.available_members()
+def committee_decide(context, mkt, allowed=None, ask_all=None):
+    """All AIs vote at the same time. `allowed` = the only side the 4H/Daily trend permits; other votes count as HOLD."""
     mid = (mkt["bid"] + mkt["ask"]) / 2
     votes = []
-    spares = [b for b in llm.BACKUPS if b not in members and llm.has_key(b)]
-    for m in members:
-        js, raw = ask(m, SYSTEM, context)
-        while js is None and spares:      # member failed (e.g. 429) -> a backup AI takes its seat
-            votes.append({"member": m["name"], "action": "ERROR", "raw": raw[:300]})
-            m = spares.pop(0)
-            js, raw = ask(m, SYSTEM, context)
+    for m, js, raw in (ask_all or llm.ask_all)(SYSTEM, context, deadline=config.AI_DEADLINE_SEC):
         if js is None:
             votes.append({"member": m["name"], "action": "ERROR", "raw": raw[:300]})
             continue
-        votes.append({"member": m["name"], "action": _valid(js, mid), "said": js})
+        a = _valid(js, mid)
+        votes.append({"member": m["name"], "action": a if allowed in (None, a) else "HOLD", "said": js})
     buys = [v for v in votes if v["action"] == "BUY"]
     sells = [v for v in votes if v["action"] == "SELL"]
     decision = {"action": "HOLD", "votes": votes}
@@ -116,7 +116,7 @@ def committee_decide(context, mkt, ask=llm.ask):
         need = 1 if config.LEARN_MODE else config.MIN_AGREE
         if len(group) >= need and not other:
             decision.update({
-                "action": side,
+                "action": side, "agree": len(group),
                 "sl": statistics.median(float(v["said"]["sl"]) for v in group),
                 "tp": statistics.median(float(v["said"]["tp"]) for v in group),
                 "confidence": statistics.mean(float(v["said"]["confidence"]) for v in group),

@@ -186,13 +186,31 @@ def _stats(rs):
             "t_stat": round(float(rs.mean() / (rs.std(ddof=1) / np.sqrt(len(rs)))), 2) if len(rs) > 2 and rs.std() > 0 else 0}
 
 
-def live_results():
-    """How each playbook strategy did in the agent's REAL trades (journal 'playbook' tags)."""
+_SETUP_WORDS = [("ema_pullback", ("ema trend", "ema pullback", "ema20", "ema 20")), ("turtle_breakout", ("turtle", "20-bar breakout")),
+                ("london_breakout", ("london breakout",)), ("asian_sweep", ("asian", "judas")),
+                ("pdh_pdl_sweep", ("previous-day", "previous day", "pdh", "pdl")), ("connors_rsi2", ("connors", "rsi-2", "rsi2")),
+                ("bb_squeeze_break", ("squeeze",)), ("bb_reversion", ("band reversion", "bollinger reversion")),
+                ("macd_trend", ("macd",)), ("engulf_extreme", ("engulf",)), ("ny_continuation", ("new york", "ny continuation"))]
+
+
+def strategy_of(setup):
+    """Playbook key for the setup name an AI wrote, or None."""
+    s = (setup or "").lower()
+    return next((k for k, words in _SETUP_WORDS if any(w in s for w in words)), None)
+
+
+def live_results(since=None):
+    """How each playbook strategy did in the agent's REAL trades. Uses the setup name the AI traded
+    (the old 'playbook' tag was only written for PROVEN strategies, so most live trades were never counted)."""
     from . import memory
     opens = {e["id"]: e for e in memory.journal() if e.get("event") == "open"}
     res = {}
     for t in memory.closed_trades():
-        for name in (opens.get(t.get("id"), {}).get("playbook") or []):
+        if since and t.get("time", "") < since:
+            continue
+        o = opens.get(t.get("id"), {})
+        key = strategy_of(t.get("setup") or o.get("setup"))
+        for name in ([key] if key else o.get("playbook") or []):
             res.setdefault(name, []).append(t.get("r") or 0)
     return {k: {"trades": len(v), "total_r": round(sum(v), 2)} for k, v in res.items()}
 
@@ -209,6 +227,7 @@ def evaluate(df, now=None):
     bt = backtest(f_closed, sig)
     recent_from = f_closed.index[-1] - pd.Timedelta(days=90) if len(f_closed) else None
     live = live_results()
+    window = live_results((now - pd.Timedelta(days=config.BLOCK_WINDOW_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ"))
     table = {}
     for name, trades in bt.items():
         st = _stats([r for _, _, r in trades])
@@ -220,6 +239,9 @@ def evaluate(df, now=None):
                             and (s90.get("trades", 0) < 5 or s90.get("avg_r", 0) >= 0)
                             and st["live"].get("total_r", 0) > -4)          # real losses can demote a strategy
         st["status"] = "PROVEN" if st["proven"] else ("LOSING" if st.get("profit_factor", 1) < 0.95 else "WEAK")
+        w = window.get(name, {})
+        if w.get("trades", 0) >= config.BLOCK_MIN_TRADES and w.get("total_r", 0) <= config.BLOCK_TOTAL_R:
+            st["proven"], st["status"] = False, "BLOCKED"      # loses real trades, whatever the backtest says
         table[name] = st
 
     firing = []
@@ -269,6 +291,18 @@ def for_prompt(rep):
 def confirming(rep, side):
     """Proven strategies that fired in this direction on the latest closed bars."""
     return sorted({s["strategy"] for s in rep.get("firing", []) if s["side"] == side and s["status"] == "PROVEN"})
+
+
+def supporting(rep, side):
+    """Strategies firing in this direction that are not losing, neither in the backtest nor live."""
+    tb = rep.get("strategies", {})
+    return sorted({s["strategy"] for s in rep.get("firing", []) if s["side"] == side
+                   and s["status"] in ("PROVEN", "WEAK") and tb[s["strategy"]].get("avg_r", 0) > 0})
+
+
+def blocked(rep, setup):
+    k = strategy_of(setup)
+    return bool(k and rep.get("strategies", {}).get(k, {}).get("status") == "BLOCKED")
 
 
 def any_proven(rep):
